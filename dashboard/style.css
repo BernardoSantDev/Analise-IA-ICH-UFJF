@@ -745,3 +745,77 @@ h3 {
     }
 }
 
+
+/* Destaque numérico */
+
+.feature {
+    border-left: 1px solid var(--line);
+    padding-left: 25px;
+}
+
+.feature .number {
+    font-size: clamp(40px, 4.5vw, 85px);
+}
+
+.feature p {
+    font-size: 20px;
+    color: #ddd;
+}
+
+.feature .meta {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.metric-rule {
+    width: 45px;
+    height: 3px;
+    background: var(--accent);
+    margin: 20px 0;
+}
+
+/* Gráficos extensos */
+
+.stack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+.stack-grid .chart {
+    --label-width: minmax(200px, 1.2fr);
+    --track-width: minmax(100px, 2fr);
+    --value-width: 75px;
+}
+
+.stack-grid .bars {
+    gap: 12px;
+}
+
+.stack-grid .barrow {
+    min-height: 32px;
+}
+
+.stack-grid .track {
+    height: 16px;
+}
+
+.stack-grid .chart + .chart {
+    border-top: 1px solid var(--line);
+    padding-top: 30px;
+}
+
+@media (max-width: 700px) {
+
+    .feature {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 20px 0 0;
+    }
+
+    .stack-grid .chart {
+        --label-width: minmax(110px, 1.2fr);
+        --track-width: minmax(40px, 1fr);
+        --value-width: 60px;
+    }
+}
