@@ -16,29 +16,52 @@
 
 <body>
 
+    
     <header>
+        <div class="progress"
+            role="progressbar"
+            aria-label="Progresso da apresentação"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0">
+
+            <i></i>
+
+        </div>
 
         <a href="#s0" class="logo">
             LOGO UFJF
         </a>
 
         <nav id="nav" aria-label="Seções da apresentação">
-            <a href="#s0">00</a>
-            <a href="#s1">01</a>
-            <a href="#s2">02</a>
-            <a href="#s3">03</a>
-            <a href="#s4">04</a>
-            <a href="#s5">05</a>
-            <a href="#s6">06</a>
-            <a href="#s7">07</a>
-            <a href="#s8">08</a>
+
+            <a href="#s0" title="Abertura">00</a>
+            <a href="#s1" title="Quem respondeu">01</a>
+            <a href="#s2" title="Pesquisa">02</a>
+            <a href="#s3" title="Ensino">03</a>
+            <a href="#s4" title="Riscos e benefícios">04</a>
+            <a href="#s5" title="Gestão e sigilo">05</a>
+            <a href="#s6" title="Propostas">06</a>
+            <a href="#s7" title="Síntese">07</a>
+            <a href="#s8" title="Método">08</a>
+
         </nav>
 
         <div class="header-sub">
             Instituto de Ciências Humanas · UFJF
         </div>
 
+        <button class="fullscreen"
+                id="full"
+                title="Tela cheia (F)"
+                aria-label="Alternar tela cheia">
+
+            ⛶ Tela cheia
+
+        </button>
+
     </header>
+
 
     <main id="main">
 
@@ -119,6 +142,7 @@
                     Fonte: formulário consultivo, 71 respostas válidas.
                 </span>
                 <a href="#s1">Explorar os resultados ↓</a>
+                <span>↑ ↓ navegar · F tela cheia</span>
             </div>
 
         </section>
@@ -1837,6 +1861,36 @@
 
 
     </main>
+
+
+    <dialog id="panel" aria-labelledby="panel-title">
+
+        <button class="close"
+                id="close"
+                aria-label="Fechar informações">
+
+            Fechar ×
+
+        </button>
+
+        <p class="kicker">
+            Leitura dos dados
+        </p>
+
+        <h2 id="panel-title"></h2>
+
+        <div id="panel-body"></div>
+
+    </dialog>
+
+
+
+    <div id="tooltip"
+        class="tooltip"
+        role="tooltip"
+        hidden>
+    </div>
+
 
 </body>
 
