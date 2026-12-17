@@ -605,3 +605,143 @@ h3 {
     }
 }
 
+
+
+/* Layout da pesquisa */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.research-grid .wide {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+}
+
+/* Comparação entre grupos */
+
+.compare-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    color: #ddd;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.sample {
+    display: inline-block;
+    width: 19px;
+    height: 12px;
+
+    background: #eee;
+    margin-right: 6px;
+}
+
+.sample.pattern,
+.track.pattern::after {
+    background: repeating-linear-gradient(
+        135deg,
+        #a0a0a0 0 3px,
+        #454545 3px 6px
+    );
+}
+
+.group {
+    margin-bottom: 24px;
+}
+
+.group h4 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.group .barrow {
+    margin-bottom: 7px;
+}
+
+/* Mapa de calor */
+
+.heat-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.heat {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: separate;
+    border-spacing: 5px;
+
+    table-layout: fixed;
+}
+
+.heat th {
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.2;
+
+    text-align: center;
+    padding: 8px 4px;
+}
+
+.heat th:first-child {
+    width: 170px;
+    text-align: left;
+}
+
+.heat td {
+    text-align: center;
+    height: 43px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    background: color-mix(
+        in srgb,
+        #eee calc(var(--v) * 1%),
+        #252525
+    );
+
+    color: #fff;
+}
+
+.heat td.light {
+    color: #090909;
+}
+
+.heat-key {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.heat-key i {
+    width: 140px;
+    height: 12px;
+    background: linear-gradient(90deg, #252525, #eee);
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+
+    .research-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-grid .wide {
+        grid-column: auto;
+    }
+}
+
