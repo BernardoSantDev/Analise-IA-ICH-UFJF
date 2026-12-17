@@ -4804,6 +4804,1404 @@
 
         });
 
+        // =========================================
+        // ETAPA 08 — ANÁLISES AMPLIADAS
+        // =========================================
+
+        const ANALISES = {
+
+            "Perfil dos participantes":
+
+                "A predominância docente faz com que a consulta reflita principalmente a perspectiva desse grupo. A baixa participação dos técnicos e discentes limita generalizações para esses segmentos.",
+
+            "Departamentos":
+
+                "História e Ciências Sociais apresentam maior participação na amostra. A distribuição não representa a população total de cada departamento. Filosofia e Turismo possuem bases reduzidas e devem ser analisados separadamente.",
+
+            "Familiaridade com IA":
+
+                "41 participantes (57,7%) usam IA frequentemente ou diariamente, enquanto 30 (42,3%) apresentam pouco ou nenhum uso. Essa heterogeneidade indica diferentes necessidades de formação. Uma resposta declarou nunca ter utilizado IA, mas indicou atividades de tradução e revisão. A divergência foi preservada.",
+
+            "Atividades de pesquisa":
+
+                "O uso declarado de IA está mais concentrado em atividades de apoio à pesquisa do que na produção direta de conteúdo acadêmico. Apenas duas pessoas indicaram redação parcial e nenhuma indicou redação total. Oito participantes indicaram outras atividades, que somaram 12 menções temáticas distribuídas em sete categorias.",
+
+            "Três usos por familiaridade":
+
+                "A transcrição foi mencionada por 43,9% dos usuários frequentes ou diários, contra 3,3% do grupo de baixo ou nenhum uso. A geração de ideias apresentou 31,7% contra 3,3%, enquanto a análise de dados apresentou 17,1% contra 3,3%. Participantes com maior familiaridade apresentam utilização mais diversificada, embora não seja possível estabelecer causalidade.",
+
+            "Atividades de pesquisa por departamento":
+
+                "História destaca-se na tradução de textos (85%) e revisão textual (55%). Geociências apresenta destaque no levantamento bibliográfico (66,7%) e síntese (55,6%). Em Filosofia, 60% indicaram levantamento bibliográfico. No Turismo, os três participantes indicaram análise de dados, enquanto nenhum dos cinco participantes de Filosofia marcou essa atividade.",
+
+            "Uso frequente ou diário por departamento":
+
+                "Turismo apresenta três usuários frequentes ou diários entre três participantes (100%). Em Filosofia, são dois entre cinco (40%). História, Geociências e Ciências Sociais também apresentam proporções elevadas. Uma única resposta pode alterar consideravelmente os percentuais dos departamentos menores.",
+
+            "Orientação aos estudantes":
+
+                "52 docentes (77,6%) adotam orientações informais ou nunca trataram do tema. Entre as respostas adicionais, aparecem orientações baseadas em normas externas e recomendações de uso ético e transparente. A baixa frequência de políticas formalizadas sugere a necessidade de discussão e divulgação de diretrizes claras, mas não comprova a inexistência de políticas institucionais.",
+
+            "Prática de ensino mais apoiada":
+
+                "O uso crítico e transparente foi a opção predominante nos dois grupos de familiaridade: 56,1% entre usuários frequentes ou diários e 40,0% entre participantes de baixo ou nenhum uso. A restrição em avaliações foi mais escolhida pelo segundo grupo (10,0% contra 2,4%). Sete participantes expressaram preferência por múltiplas práticas de ensino.",
+
+            "Riscos percebidos":
+
+                "A análise temática identificou 15 categorias e 151 atribuições. Autonomia e pensamento crítico, autoria, plágio, terceirização e referências falsas constituem preocupações centrais. Os resultados indicam atenção à formação intelectual e à integridade científica.",
+
+            "Benefícios percebidos":
+
+                "A análise temática identificou 14 categorias e 169 atribuições. A economia de tempo, a organização de informações e o apoio à produção e revisão textual podem permitir maior dedicação a tarefas intelectuais complexas. Os resultados representam benefícios percebidos pelos participantes, não ganhos de produtividade comprovados.",
+
+            "Riscos na gestão":
+
+                "Informações enviesadas preocupam 73,3% dos participantes de baixo ou nenhum uso e 78,0% dos usuários frequentes ou diários. Violações de sigilo aparecem em 46,7% e 53,7%, respectivamente. A preocupação com riscos está presente independentemente da familiaridade com a tecnologia.",
+
+            "Proibição de IA em documentos sigilosos":
+
+                "Os posicionamentos variam entre apoio integral, apoio com condições, ausência de posição definida e sugestão de plataformas institucionais seguras. As ressalvas indicam a importância de estabelecer limites, mecanismos de proteção de dados e responsabilidade humana.",
+
+            "Concordância total por familiaridade":
+
+                "A concordância integral é maior no grupo de baixo ou nenhum uso (73,3% contra 34,1%). Entre usuários frequentes, são mais comuns as ressalvas (29,3% contra 10,0%) e a ausência de posição definida (34,1% contra 16,7%). Isso indica perspectivas distintas sobre a conciliação entre utilização de IA e proteção de informações.",
+
+            "Avaliação da Portaria do CNPq":
+
+                "49 dos 68 participantes (72,1%) avaliaram a Portaria como muito adequada ou adequada com desafios de implementação. As dificuldades envolvem fiscalização, conhecimento das diretrizes e responsabilidade dos pesquisadores.",
+
+            "Preparar para o uso ético":
+
+                "Foram identificadas 15 categorias e 162 atribuições temáticas. As propostas de formação incluem cursos, oficinas e treinamentos. Os pedidos por diretrizes institucionais e comunicação e debate indicam que a capacitação deve ser acompanhada por normas claras, reflexão crítica e responsabilidade acadêmica.",
+
+            "Transparência e controle na gestão":
+
+                "Das 47 respostas preenchidas, 16 (34,0%) não apresentaram opinião ou sugestão. Outros 24 participantes deixaram a questão em branco. Entre as propostas concretas, destacam-se declaração de uso, supervisão humana, auditoria, normas institucionais e proteção de dados.",
+
+            "Comentários sobre a política do ICH":
+
+                "Entre as 45 respostas preenchidas, 22 (48,9%) não apresentaram comentário ou opinião. Cinco participantes manifestaram apoio à criação da política. As demais contribuições reforçam a necessidade de formação, participação, ética, regulamentação e atualização contínua."
+
+        };
+
+
+        // =========================================
+        // INSIGHTS DAS SEÇÕES
+        // =========================================
+
+        const ANALISES_SECOES = {
+
+            s1:
+
+                "A predominância de docentes faz com que os resultados reflitam principalmente a perspectiva desse grupo. Os diferentes níveis de familiaridade indicam a necessidade de estratégias de formação adaptadas às experiências dos participantes.",
+
+            s2:
+
+                "Participantes com maior familiaridade apresentam uma utilização mais diversificada da IA, especialmente em tradução, levantamento bibliográfico, transcrição e geração de ideias. As diferenças entre as áreas reforçam a importância de considerar suas particularidades metodológicas.",
+
+            s3:
+
+                "A preferência pelo uso crítico e transparente aparece tanto entre usuários frequentes quanto entre participantes com pouca familiaridade. A baixa formalização das orientações evidencia a importância de discutir diretrizes e os limites do uso da IA nas avaliações.",
+
+            s4:
+
+                "Os benefícios percebidos envolvem a possibilidade de dedicar mais tempo à reflexão e à interpretação. Em contrapartida, os riscos associados à dependência da tecnologia, perda de autoria e informações incorretas reforçam a necessidade de supervisão humana.",
+
+            s5:
+
+                "A preocupação com informações enviesadas e proteção de dados está presente nos dois grupos de familiaridade. As diferenças de posicionamento sobre a proibição sugerem a necessidade de discutir tanto os limites quanto as condições de utilização da tecnologia.",
+
+            s6:
+
+                "A preparação para o uso ético não deve se limitar ao desenvolvimento de habilidades técnicas. As sugestões dos participantes incluem regulamentação institucional, reflexão crítica, formação permanente, transparência e responsabilidade acadêmica.",
+
+            s7:
+
+                "Uma política institucional participativa pode combinar capacitação permanente, revisão humana, declaração de uso, proteção de dados e mecanismos de atualização, preservando as particularidades das áreas e o trabalho intelectual humano."
+
+        };
+
+
+        // Adiciona as análises aos gráficos existentes.
+
+        infoStore.forEach(data => {
+
+            data.detail = ANALISES[data.title] || "";
+
+        });
+
+
+        // Amplia os insights apresentados em cada seção.
+
+        Object.entries(ANALISES_SECOES).forEach(([id, resumo]) => {
+
+            const section = document.getElementById(id);
+
+            if (!section) {
+                return;
+            }
+
+            const original = section.querySelector(".insight");
+
+            if (!original) {
+                return;
+            }
+
+            const title = section.querySelector("h2")
+                .textContent.trim();
+
+            const mainText = original.querySelector("span")
+                .textContent.trim();
+
+            const chartTitles = [
+
+                ...section.querySelectorAll(".chart h3")
+
+            ].map(element => element.textContent.trim());
+
+            const fullText = chartTitles.map(name =>
+
+                ANALISES[name]
+
+            ).filter(Boolean).join("\n\n");
+
+            const infoId = infoStore.push({
+
+                title: "Insight — " + title,
+
+                base: "Bases indicadas nos gráficos desta seção",
+
+                shows: "Interpretação dos resultados da seção.",
+
+                insight: mainText,
+
+                detail: fullText || resumo,
+
+                read: "Os resultados são descritivos e não estabelecem causalidade."
+
+            }) - 1;
+
+
+            const expanded = document.createElement("div");
+
+            expanded.className = original.className;
+
+            expanded.innerHTML = `
+
+                <b>INSIGHT</b>
+
+                <div class="insight-copy">
+
+                    <span class="insight-main">
+
+                        ${esc(mainText)}
+
+                    </span>
+
+                    <span class="insight-extra">
+
+                        ${esc(resumo)}
+
+                    </span>
+
+                </div>
+
+                <button class="info"
+                        data-info="${infoId}"
+                        aria-label="Ler análise completa: ${esc(title)}">
+
+                    LER ANÁLISE
+
+                </button>
+
+            `;
+
+            original.replaceWith(expanded);
+
+        });
+
+
+        // Acrescenta a análise ampliada ao painel existente.
+
+        document.addEventListener("click", event => {
+
+            const button = event.target.closest("[data-info]");
+
+            if (!button) {
+                return;
+            }
+
+            const data = infoStore[Number(button.dataset.info)];
+
+            if (!data?.detail) {
+                return;
+            }
+
+            const body = document.getElementById("panel-body");
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = "Análise ampliada";
+
+            const fragment = document.createDocumentFragment();
+
+            fragment.appendChild(heading);
+
+            data.detail.split(/\n\n/).forEach(text => {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent = text;
+
+                fragment.appendChild(paragraph);
+
+            });
+
+            const reading = [...body.querySelectorAll("h3")]
+
+                .find(element => element.textContent.trim() === "Como ler");
+
+            body.insertBefore(fragment, reading || null);
+
+        });
+
+
+        // =========================================
+        // ETAPA 09 — CLASSIFICAÇÃO DE OUTROS
+        // =========================================
+
+        const OUTROS = {
+
+            "Atividades de pesquisa": {
+
+                key: "pesquisa",
+
+                base: "8 participantes (11,3% de 71) indicaram outras atividades, totalizando 12 menções temáticas.",
+
+                items: [
+
+                    ["Formatação", 3],
+
+                    ["Produção visual e audiovisual", 3],
+
+                    ["Normalização bibliográfica", 2],
+
+                    ["Consultas gerais não especificadas", 1],
+
+                    ["Automação e conversão de arquivos", 1],
+
+                    ["Apoio administrativo/jurídico", 1],
+
+                    ["Organização acadêmica", 1]
+
+                ],
+
+                extra: [
+
+                    ["Não se aplica", 0, 0]
+
+                ],
+
+                note: "As menções detalham a categoria Outras atividades. Elas não representam novos participantes e podem coexistir com alternativas fechadas."
+
+            },
+
+
+            "Orientação aos estudantes": {
+
+                key: "orientacao",
+
+                base: "10 respostas adicionais, correspondentes a 14,9% dos 67 docentes.",
+
+                items: [
+
+                    ["Orientações baseadas em normas externas", 4],
+
+                    ["Recomendações de uso ético e transparente", 2],
+
+                    ["Desestímulo ao uso de IA", 1],
+
+                    ["Restrição do uso de IA nas atividades", 1],
+
+                    ["Discussões informais sem orientação definida", 1],
+
+                    ["Desconhecimento das diretrizes institucionais", 1]
+
+                ],
+
+                note: "As respostas adicionais apresentam orientações que não estavam contempladas diretamente nas alternativas principais do formulário."
+
+            },
+
+
+            "Prática de ensino mais apoiada": {
+
+                key: "ensino",
+
+                base: "15 participantes (21,1% de 71) apresentaram respostas classificadas em categorias adicionais.",
+
+                items: [
+
+                    ["Preferência por múltiplas práticas", 7],
+
+                    ["Uso crítico e transparente com ressalvas", 2],
+
+                    ["Adaptação de avaliações para limitar IA", 1],
+
+                    ["Necessidade de reflexão crítica", 1],
+
+                    ["Crítica ao formato da pergunta", 1],
+
+                    ["Posicionamento contrário à IA no ensino", 1],
+
+                    ["Sem opinião formada", 1],
+
+                    ["Uso orientado e limitado à pós-graduação", 1]
+
+                ],
+
+                note: "Parte dos participantes considerou importante combinar diferentes práticas de ensino, indicando que as alternativas do questionário não eram necessariamente excludentes."
+
+            },
+
+
+            "Riscos na gestão": {
+
+                key: "gestao",
+
+                base: "5 participantes (7,0% de 71) apresentaram outros riscos associados ao uso de IA na gestão.",
+
+                items: [
+
+                    ["Segurança, governança e conformidade", 1],
+
+                    ["Crítica genérica à IA", 1],
+
+                    ["Superficialidade das informações", 1],
+
+                    ["Necessidade de revisão humana", 1],
+
+                    ["Monitoramento contínuo de riscos", 1]
+
+                ],
+
+                note: "Essas respostas complementam os riscos apresentados nas alternativas fechadas e reforçam a importância da supervisão humana."
+
+            },
+
+
+            "Avaliação da Portaria do CNPq": {
+
+                key: "cnpq",
+
+                base: "2 participantes (2,9% de 68) apresentaram respostas adicionais sobre a Portaria.",
+
+                items: [
+
+                    ["Conhecimento insuficiente da Portaria", 1],
+
+                    ["Avaliação positiva com ressalvas sobre autoria", 1]
+
+                ],
+
+                extra: [
+
+                    ["Restritiva demais para a realidade das Humanidades", 0, 0]
+
+                ],
+
+                note: "As respostas adicionais indicam dúvidas relacionadas ao conhecimento das diretrizes e ressalvas sobre a autoria acadêmica."
+
+            }
+
+        };
+
+
+        // =========================================
+        // CATEGORIAS ADICIONAIS DOS GRÁFICOS
+        // TEMÁTICOS
+        // =========================================
+
+        // Categorias presentes nas tabelas do projeto
+        // que não apareciam no resumo inicial.
+
+        const COMPLETOS = {
+
+            "Riscos percebidos": {
+
+                key: "riscosPesquisa",
+
+                extra: [
+
+                    ["Sem opinião ou risco definido", 2],
+
+                    ["Questionamento do alarmismo", 1]
+
+                ]
+
+            },
+
+
+            "Benefícios percebidos": {
+
+                key: "beneficios",
+
+                extra: [
+
+                    ["Sem opinião ou benefício definido", 3],
+
+                    ["Verificação e qualidade das informações", 3]
+
+                ]
+
+            },
+
+
+            "Preparar para o uso ético": {
+
+                key: "etica",
+
+                extra: [
+
+                    ["Sem opinião ou sugestão", 5],
+
+                    ["Proteção e verificação", 3],
+
+                    ["Acesso e infraestrutura tecnológica", 3],
+
+                    ["Fiscalização e controle", 3],
+
+                    ["Adaptação pedagógica e avaliações", 2],
+
+                    ["Participação democrática", 2],
+
+                    ["Ceticismo institucional", 2],
+
+                    ["Oposição ao uso de IA", 1]
+
+                ]
+
+            },
+
+
+            "Transparência e controle na gestão": {
+
+                key: "transparencia",
+
+                extra: [
+
+                    ["Sem opinião ou sugestão", 16],
+
+                    ["Comunicação e debate", 5],
+
+                    ["Ética e prevenção de vieses", 5],
+
+                    ["Capacitação e formação", 5],
+
+                    ["Limites da automação", 4],
+
+                    ["Críticas e dificuldades de controle", 2],
+
+                    ["Padronização de procedimentos", 2],
+
+                    ["Ferramentas institucionais e locais", 1],
+
+                    ["Uso operacional sem diretriz específica", 1]
+
+                ]
+
+            },
+
+
+            "Comentários sobre a política do ICH": {
+
+                key: "politica",
+
+                extra: [
+
+                    ["Sem comentário ou opinião", 22],
+
+                    ["Apoio à criação da política", 5],
+
+                    ["Participação e debate", 4],
+
+                    ["Normas e regulamentação", 4],
+
+                    ["Segurança de dados e tecnologias abertas", 2],
+
+                    ["Adaptação das avaliações acadêmicas", 2],
+
+                    ["Impactos sobre o trabalho humano", 1],
+
+                    ["Atualização contínua da política", 1],
+
+                    ["Inclusão digital e desigualdades", 1]
+
+                ]
+
+            }
+
+        };
+
+
+        // =========================================
+        // ETAPA 10 — CRIAÇÃO DA JANELA INTERATIVA
+        // =========================================
+
+        const otherModal = document.createElement("dialog");
+
+        otherModal.id = "other-modal";
+
+        otherModal.setAttribute(
+            "aria-labelledby",
+            "other-title"
+        );
+
+        otherModal.innerHTML = `
+
+            <div class="om-header">
+
+                <div>
+
+                    <p class="kicker">
+
+                        Exploração interativa · IA no ICH
+
+                    </p>
+
+                    <h2 id="other-title"></h2>
+
+                    <p id="other-base" class="om-base"></p>
+
+                </div>
+
+                <button type="button"
+                        class="close"
+                        id="other-close"
+                        aria-label="Fechar gráfico completo"
+                        autofocus>
+
+                    Fechar ×
+
+                </button>
+
+            </div>
+
+
+            <div class="om-toolbar">
+
+                <div class="om-toggle"
+                    role="group"
+                    aria-label="Unidade do gráfico">
+
+                    <button type="button"
+                            data-unit="percent"
+                            aria-pressed="true">
+
+                        Percentuais
+
+                    </button>
+
+                    <button type="button"
+                            data-unit="count"
+                            aria-pressed="false">
+
+                        Quantidades
+
+                    </button>
+
+                </div>
+
+                <span>
+
+                    Selecione uma barra para consultar seus valores.
+
+                </span>
+
+            </div>
+
+
+            <div id="other-charts" class="om-grid"></div>
+
+
+            <div id="other-selection"
+                class="om-selection"
+                role="status"
+                aria-live="polite">
+
+                Passe o cursor ou selecione uma barra
+                para consultar seus detalhes.
+
+            </div>
+
+
+            <p id="other-note" class="om-note"></p>
+
+            <p class="om-source">
+
+                Fonte: formulário consultivo e classificação
+                temática do projeto.
+
+            </p>
+
+        `;
+
+        document.body.appendChild(otherModal);
+
+
+        // =========================================
+        // CONFIGURAÇÕES DA JANELA
+        // =========================================
+
+        const otherTitleElement =
+            document.getElementById("other-title");
+
+        const otherBaseElement =
+            document.getElementById("other-base");
+
+        const otherChartsElement =
+            document.getElementById("other-charts");
+
+        const otherSelectionElement =
+            document.getElementById("other-selection");
+
+        const otherNoteElement =
+            document.getElementById("other-note");
+
+        const otherCloseButton =
+            document.getElementById("other-close");
+
+
+        let otherTitle = "";
+
+        let otherUnit = "percent";
+
+        let otherOpener = null;
+
+        let otherSelected = "";
+
+
+        const otherDefaultMessage =
+
+            "Passe o cursor ou selecione uma barra para ver os detalhes.";
+
+
+        // =========================================
+        // CONSTRUÇÃO DOS GRÁFICOS
+        // =========================================
+
+        function otherChart(title, rows, base, detail = false) {
+
+            const countMode = otherUnit === "count";
+
+            const axisMax = countMode
+
+                ? Math.max(1, base)
+
+                : 100;
+
+            const unit = detail
+
+                ? "menções classificadas"
+
+                : "respondentes";
+
+
+            const rowHTML = rows.map(
+
+                ([label, count, percentage], index) => {
+
+                    const value = countMode
+
+                        ? count
+
+                        : percentage;
+
+                    const width = value / axisMax * 100;
+
+                    const key =
+
+                        (detail ? "detail" : "main") + index;
+
+                    const aggregate =
+
+                        !detail && /^outr[oa]s/i.test(label);
+
+                    const description =
+
+                        `${label}: ${count} de ${base} ${unit} (${pct(percentage)}).`;
+
+                    const selected = otherSelected === key;
+
+
+                    return `
+
+                        <button type="button"
+
+                                class="om-row ${aggregate ? 'om-aggregate' : ''}"
+
+                                data-om-key="${key}"
+
+                                data-om-desc="${esc(description)}"
+
+                                aria-label="${esc(description)}"
+
+                                aria-pressed="${selected}"
+
+                                title="${esc(description)}">
+
+
+                            <span class="om-label">
+
+                                ${esc(label)}
+
+                            </span>
+
+
+                            <span class="om-track"
+                                aria-hidden="true">
+
+                                <span class="om-fill"
+                                    style="--w:${width}%">
+
+                                </span>
+
+                            </span>
+
+
+                            <span class="om-value">
+
+                                ${countMode ? count : pct(percentage)}
+
+                            </span>
+
+                        </button>
+
+                    `;
+
+                }
+
+            ).join("");
+
+
+            const subtitle = detail
+
+                ? `Base: ${base} menções temáticas em Outros.`
+
+                : `Base: ${base} respondentes da pergunta.`;
+
+
+            const middle = countMode
+
+                ? (axisMax / 2).toLocaleString("pt-BR")
+
+                : "50%";
+
+
+            return `
+
+                <section class="om-chart ${detail ? 'om-detail' : ''}"
+                        aria-label="${esc(title)}">
+
+                    <h3>
+
+                        ${esc(title)}
+
+                    </h3>
+
+                    <p class="om-sub">
+
+                        ${esc(subtitle)}
+
+                    </p>
+
+                    <div class="om-bars">
+
+                        ${rowHTML}
+
+                    </div>
+
+
+                    <div class="om-axis" aria-hidden="true">
+
+                        <span></span>
+
+                        <span>
+
+                            <i>${countMode ? "0" : "0%"}</i>
+
+                            <i>${middle}</i>
+
+                            <i>${countMode ? axisMax : "100%"}</i>
+
+                        </span>
+
+                        <span></span>
+
+                    </div>
+
+                </section>
+
+            `;
+
+        }
+
+
+        // =========================================
+        // RENDERIZAÇÃO DOS GRÁFICOS COMPLETOS
+        // =========================================
+
+        function renderOther() {
+
+            const config =
+
+                OUTROS[otherTitle] ||
+                COMPLETOS[otherTitle];
+
+            const originalData = DADOS[config.key];
+
+            const hasDetails = Boolean(config.items);
+
+
+            // Copia todas as categorias originais.
+
+            const mainRows = originalData.rows.map(row =>
+
+                row.slice(0, 3)
+
+            );
+
+
+            // Acrescenta as categorias que não apareciam
+            // no gráfico principal.
+
+            if (config.extra) {
+
+                config.extra.forEach(([label, count, percentage]) => {
+
+                    const exists = mainRows.some(
+
+                        row => row[0] === label
+
+                    );
+
+                    if (!exists) {
+
+                        mainRows.push([
+
+                            label,
+
+                            count,
+
+                            percentage ?? count / originalData.n * 100
+
+                        ]);
+
+                    }
+
+                });
+
+            }
+
+
+            // Ordena os gráficos temáticos completos.
+
+            if (!hasDetails) {
+
+                mainRows.sort((a, b) => b[1] - a[1]);
+
+            }
+
+
+            // Define o layout da janela.
+
+            otherChartsElement.classList.toggle(
+
+                "single",
+
+                !hasDetails
+
+            );
+
+
+            // Gera o gráfico principal.
+
+            otherChartsElement.innerHTML = otherChart(
+
+                "Gráfico completo da pergunta",
+
+                mainRows,
+
+                originalData.n,
+
+                false
+
+            );
+
+
+            // Gera o gráfico detalhado de Outros.
+
+            if (hasDetails) {
+
+                const total = config.items.reduce(
+
+                    (sum, row) => sum + row[1],
+
+                    0
+
+                );
+
+                const detailRows = config.items.map(
+
+                    ([label, count]) => [
+
+                        label,
+
+                        count,
+
+                        total > 0
+                            ? count / total * 100
+                            : 0
+
+                    ]
+
+                );
+
+
+                otherChartsElement.innerHTML += otherChart(
+
+                    "Detalhamento de Outros / Outras",
+
+                    detailRows,
+
+                    total,
+
+                    true
+
+                );
+
+            }
+
+
+            // Atualiza os botões de visualização.
+
+            otherModal.querySelectorAll("[data-unit]").forEach(button => {
+
+                button.setAttribute(
+
+                    "aria-pressed",
+
+                    String(button.dataset.unit === otherUnit)
+
+                );
+
+            });
+
+
+            // Preserva a barra selecionada.
+
+            const selected = otherModal.querySelector(
+
+                `[data-om-key="${otherSelected}"]`
+
+            );
+
+            otherSelectionElement.textContent =
+
+                selected?.dataset.omDesc || otherDefaultMessage;
+
+        }
+
+
+        // =========================================
+        // ABERTURA DA JANELA
+        // =========================================
+
+        function openOther(button) {
+
+            const title = button.dataset.other;
+
+            const config = OUTROS[title] || COMPLETOS[title];
+
+            if (!config) {
+                return;
+            }
+
+            otherOpener = button;
+
+            otherTitle = title;
+
+            otherUnit = "percent";
+
+            otherSelected = "";
+
+
+            const originalData = DADOS[config.key];
+
+            otherTitleElement.textContent = title;
+
+            otherBaseElement.textContent =
+
+                config.base ||
+
+                `Base: ${originalData.n} respondentes. Todas as categorias classificadas.`;
+
+
+            if (config.items) {
+
+                otherNoteElement.textContent =
+
+                    config.note +
+
+                    " Os percentuais do detalhamento são calculados sobre as menções classificadas em Outros, e não sobre a amostra completa. A categoria agregada não deve ser somada ao detalhamento.";
+
+            } else {
+
+                otherNoteElement.textContent =
+
+                    "Uma mesma resposta pode receber mais de uma categoria temática. Por isso, os percentuais podem ultrapassar 100% quando somados.";
+
+            }
+
+
+            renderOther();
+
+            document.getElementById("tooltip").hidden = true;
+
+            otherModal.showModal();
+
+            otherModal.scrollTop = 0;
+
+        }
+
+
+        // =========================================
+        // CRIAÇÃO DOS BOTÕES INTERATIVOS
+        // =========================================
+
+        document.querySelectorAll(".chart").forEach(chart => {
+
+            const heading = chart.querySelector("h3");
+
+            if (!heading) {
+                return;
+            }
+
+            const title = heading.textContent.trim();
+
+            const hasOthers = Boolean(OUTROS[title]);
+
+            const hasComplete = Boolean(COMPLETOS[title]);
+
+            if (!hasOthers && !hasComplete) {
+                return;
+            }
+
+
+            // Organiza os botões do cabeçalho.
+
+            const head = chart.querySelector(".chart-head");
+
+            const actions = document.createElement("div");
+
+            actions.className = "chart-actions";
+
+            const infoButton = head.querySelector("[data-info]");
+
+            if (infoButton) {
+
+                actions.appendChild(infoButton);
+
+            }
+
+
+            // Cria o botão para abrir a janela.
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "other-button";
+
+            button.textContent = hasOthers
+
+                ? "VER OUTROS"
+
+                : "VER COMPLETO";
+
+            button.dataset.other = title;
+
+            button.setAttribute("aria-haspopup", "dialog");
+
+            button.setAttribute("aria-controls", "other-modal");
+
+            button.setAttribute(
+
+                "aria-label",
+
+                `Ver gráfico completo: ${title}`
+
+            );
+
+            button.addEventListener("click", () => {
+
+                openOther(button);
+
+            });
+
+            actions.appendChild(button);
+
+            head.appendChild(actions);
+
+
+            // Destaca as barras de Outros.
+
+            chart.querySelectorAll(".barrow").forEach(row => {
+
+                const label = row.querySelector(".barlabel");
+
+                if (label && /^outr[oa]s/i.test(label.textContent.trim())) {
+
+                    row.classList.add("other-category");
+
+                }
+
+            });
+
+
+            // Indica que existem categorias adicionais.
+
+            if (hasComplete) {
+
+                const note = document.createElement("p");
+
+                note.className = "complete-note";
+
+                note.textContent =
+
+                    "Clique em VER COMPLETO para visualizar todas as categorias.";
+
+                chart.appendChild(note);
+
+            }
+
+        });
+
+
+        // =========================================
+        // INTERATIVIDADE DOS GRÁFICOS
+        // =========================================
+
+        otherModal.addEventListener("click", event => {
+
+            const unit = event.target.closest("[data-unit]");
+
+            const row = event.target.closest("[data-om-key]");
+
+
+            // Alterna entre percentuais e quantidades.
+
+            if (unit) {
+
+                otherUnit = unit.dataset.unit;
+
+                renderOther();
+
+                return;
+
+            }
+
+
+            // Seleciona uma barra.
+
+            if (row) {
+
+                const key = row.dataset.omKey;
+
+                otherSelected =
+
+                    otherSelected === key
+
+                        ? ""
+
+                        : key;
+
+
+                otherModal.querySelectorAll("[data-om-key]").forEach(button => {
+
+                    button.setAttribute(
+
+                        "aria-pressed",
+
+                        String(button.dataset.omKey === otherSelected)
+
+                    );
+
+                });
+
+
+                otherSelectionElement.textContent =
+
+                    otherSelected
+
+                        ? row.dataset.omDesc
+
+                        : otherDefaultMessage;
+
+            }
+
+        });
+
+
+        // =========================================
+        // INFORMAÇÕES AO PASSAR O MOUSE
+        // =========================================
+
+        function otherPreview(event) {
+
+            const row = event.target.closest("[data-om-key]");
+
+            if (row) {
+
+                otherSelectionElement.textContent =
+
+                    row.dataset.omDesc;
+
+            }
+
+        }
+
+        otherModal.addEventListener(
+
+            "pointerover",
+
+            otherPreview
+
+        );
+
+        otherModal.addEventListener(
+
+            "focusin",
+
+            otherPreview
+
+        );
+
+
+        function restoreOtherSelection() {
+
+            const selected = otherModal.querySelector(
+
+                `[data-om-key="${otherSelected}"]`
+
+            );
+
+            otherSelectionElement.textContent =
+
+                selected?.dataset.omDesc || otherDefaultMessage;
+
+        }
+
+
+        otherModal.addEventListener("pointerout", event => {
+
+            const row = event.target.closest("[data-om-key]");
+
+            if (!row || row.contains(event.relatedTarget)) {
+
+                return;
+
+            }
+
+            restoreOtherSelection();
+
+        });
+
+
+        otherModal.addEventListener("focusout", () => {
+
+            restoreOtherSelection();
+
+        });
+
+
+        // =========================================
+        // FECHAMENTO DA JANELA
+        // =========================================
+
+        otherCloseButton.addEventListener("click", () => {
+
+            otherModal.close();
+
+        });
+
+
+        // Fecha quando clicar fora da janela.
+
+        otherModal.addEventListener("click", event => {
+
+            if (event.target !== otherModal) {
+
+                return;
+
+            }
+
+            const bounds = otherModal.getBoundingClientRect();
+
+            const outside =
+
+                event.clientX < bounds.left ||
+
+                event.clientX > bounds.right ||
+
+                event.clientY < bounds.top ||
+
+                event.clientY > bounds.bottom;
+
+            if (outside) {
+
+                otherModal.close();
+
+            }
+
+        });
+
+
+        // Impede que os atalhos movimentem a
+        // apresentação enquanto a janela está aberta.
+
+        otherModal.addEventListener("keydown", event => {
+
+            if (
+
+                event.key === "ArrowDown" ||
+
+                event.key === "ArrowUp" ||
+
+                event.key.toLowerCase() === "f"
+
+            ) {
+
+                event.stopPropagation();
+
+            }
+
+        });
+
+
+        // Retorna o foco ao botão original.
+
+        otherModal.addEventListener("close", () => {
+
+            otherOpener?.focus({
+
+                preventScroll: true
+
+            });
+
+        });
+
+
 
     </script>
 
