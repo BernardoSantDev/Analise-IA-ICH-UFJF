@@ -363,3 +363,245 @@ h3 {
         flex-direction: column;
     }
 }
+
+
+/* Organização dos gráficos */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chart {
+    min-width: 0;
+
+    --label-width: minmax(125px, 1.3fr);
+    --track-width: minmax(55px, 1fr);
+    --value-width: 65px;
+}
+
+.grid > .chart + .chart {
+    border-left: 1px solid var(--line);
+    padding-left: 25px;
+}
+
+.chart-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.chart .meta::after {
+    content: " · Fonte: formulário consultivo";
+}
+
+/* Gráficos de barras horizontais */
+
+.bars {
+    display: grid;
+    gap: 10px;
+}
+
+.barrow {
+    display: grid;
+
+    grid-template-columns:
+        var(--label-width)
+        var(--track-width)
+        var(--value-width);
+
+    align-items: center;
+    gap: 10px;
+
+    min-height: 27px;
+}
+
+.barrow span {
+    font-size: 16px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.barrow strong {
+    text-align: right;
+    font-size: 16px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.track {
+    display: block;
+    height: 13px;
+
+    background: #242424;
+    border-left: 1px solid #aaa;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.track::after {
+    content: "";
+    display: block;
+
+    width: var(--p);
+    height: 100%;
+
+    background: var(--bar);
+    transform-origin: left;
+}
+
+/* Eixo dos gráficos */
+
+.axis {
+    display: grid;
+
+    grid-template-columns:
+        var(--label-width)
+        var(--track-width)
+        var(--value-width);
+
+    gap: 10px;
+    margin-top: 8px;
+
+    color: #aaa;
+    font-size: 13px;
+}
+
+.axis > div {
+    grid-column: 2;
+
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #777;
+    padding-top: 4px;
+}
+
+/* Gráfico de pizza */
+
+.pie-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.pie {
+    width: min(220px, 70%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #eee 0% 94.366%,
+        #a0a0a0 94.366% 98.592%,
+        #555 98.592% 100%
+    );
+}
+
+.pie-legend {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+}
+
+.pie-item {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    align-items: center;
+    gap: 9px;
+}
+
+.pie-item strong {
+    white-space: nowrap;
+}
+
+.swatch {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #aaa;
+}
+
+.swatch.white {
+    background: #eee;
+}
+
+.swatch.gray {
+    background: #a0a0a0;
+}
+
+.swatch.dark {
+    background: #555;
+}
+
+/* Insights */
+
+.insight {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    border-top: 1px solid var(--line);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.insight b {
+    color: var(--accent);
+    font-size: 15px;
+    letter-spacing: .18em;
+}
+
+.insight p {
+    font-size: clamp(17px, 1.3vw, 24px);
+    font-weight: 550;
+    margin: 0;
+}
+
+/* Responsividade dos gráficos */
+
+@media (max-width: 1100px) {
+
+    .grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .grid,
+    .grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .grid > .chart + .chart {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 20px 0 0;
+    }
+
+    .chart {
+        --label-width: minmax(110px, 1.2fr);
+        --track-width: minmax(40px, 1fr);
+        --value-width: 60px;
+    }
+
+    .insight {
+        flex-direction: column;
+    }
+}
+
