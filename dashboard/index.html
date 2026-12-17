@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -10,45 +11,1386 @@
 
     <title>IA no ICH: consulta à comunidade</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <style>
+
+        /* =========================================
+           ETAPA 02 — IDENTIDADE VISUAL
+        ========================================= */
+
+        :root {
+            --bg: #090909;
+            --fg: #f7f7f7;
+            --muted: #bdbdbd;
+            --line: #444;
+            --accent: #d74b50;
+            --bar: #e8e8e8;
+            --header: 76px;
+            --pad: clamp(24px, 5vw, 100px);
+            --font: system-ui, -apple-system,
+                    BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 0;
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.4 var(--font);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+
+            background:
+                linear-gradient(
+                    112deg,
+                    #080808 15%,
+                    #131313 57%,
+                    #080808 90%
+                ),
+                repeating-linear-gradient(
+                    145deg,
+                    transparent 0 80px,
+                    #ffffff06 81px 82px
+                );
+
+            background-blend-mode: screen;
+        }
+
+        button,
+        select,
+        a {
+            font: inherit;
+            touch-action: manipulation;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        /* Cabeçalho */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: var(--header);
+            z-index: 20;
+
+            background: #090909f5;
+            border-bottom: 1px solid var(--line);
+
+            display: flex;
+            align-items: center;
+            gap: 24px;
+
+            padding: 0 var(--pad);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 110px;
+            min-height: 44px;
+
+            border: 1px dashed #666;
+
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .logo img {
+            max-height: 44px;
+            max-width: 150px;
+            object-fit: contain;
+        }
+
+        .logo img[hidden] {
+            display: none;
+        }
+
+        .header-sub {
+            margin-left: auto;
+            font-size: 13px;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            text-align: right;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        nav a {
+            padding: 7px 9px;
+            color: var(--muted);
+            font-size: 15px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* Seções da apresentação */
+
+        .screen {
+            min-height: 100svh;
+
+            padding:
+                calc(var(--header) + 27px)
+                var(--pad)
+                46px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            border-bottom: 1px solid #383838;
+            scroll-margin-top: 0;
+
+            position: relative;
+        }
+
+        .screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+
+            background: linear-gradient(
+                130deg,
+                transparent 55%,
+                #ffffff03 55.1%,
+                transparent 78%
+            );
+        }
+
+        .screen > * {
+            position: relative;
+        }
+
+        /* Tipografia */
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: clamp(62px, 10vw, 180px);
+            font-weight: 900;
+            letter-spacing: -.07em;
+            line-height: .9;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: clamp(34px, 3.6vw, 67px);
+            line-height: 1.04;
+            letter-spacing: -.045em;
+            margin-bottom: 12px;
+            font-weight: 850;
+        }
+
+        h3 {
+            font-size: clamp(19px, 1.45vw, 28px);
+            line-height: 1.15;
+            letter-spacing: -.025em;
+            margin-bottom: 8px;
+        }
+
+        .kicker {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0 0 8px;
+        }
+
+        .kicker b {
+            color: var(--accent);
+            margin-right: 12px;
+        }
+
+        .lead {
+            font-size: clamp(18px, 1.6vw, 29px);
+            color: var(--muted);
+            max-width: 1050px;
+            margin-bottom: 28px;
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        /* Indicadores numéricos */
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--line);
+            margin-top: 22px;
+        }
+
+        .metric {
+            border-right: 1px solid var(--line);
+            padding: 25px 28px 20px;
+            min-width: 0;
+        }
+
+        .metric:first-child {
+            padding-left: 0;
+        }
+
+        .metric:last-child {
+            border-right: 0;
+        }
+
+        .metric .number {
+            font-size: clamp(38px, 5.2vw, 94px);
+            font-weight: 850;
+            letter-spacing: -.06em;
+            line-height: 1;
+            display: block;
+            white-space: nowrap;
+        }
+
+        .metric p {
+            font-size: 19px;
+            max-width: 340px;
+            margin: 12px 0 0;
+            color: #ddd;
+        }
+
+        .metric small {
+            display: block;
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        /* Ícones */
+
+        .iconcircle {
+            width: 55px;
+            height: 55px;
+            border: 1px solid #999;
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            margin-bottom: 15px;
+        }
+
+        .iconcircle svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Rodapé da abertura */
+
+        .hero-bottom {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            margin-top: 30px;
+            gap: 12px;
+        }
+
+        .hero-bottom a {
+            border-bottom: 1px solid #aaa;
+        }
+
+
+        /* =========================================
+           ETAPA 03 — GRÁFICOS E PERFIL
+        ========================================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px 0;
+            align-items: start;
+        }
+
+        .grid.three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid > .chart,
+        .grid > .feature {
+            padding: 0 clamp(14px, 2vw, 34px);
+            border-left: 1px solid var(--line);
+            min-width: 0;
+        }
+
+        .grid > .chart:first-child,
+        .grid > .feature:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        .grid > .chart:last-child,
+        .grid > .feature:last-child {
+            padding-right: 0;
+        }
+
+        .grid:not(.three) > .chart:nth-child(odd) {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        .grid:not(.three) > .chart:nth-child(even) {
+            padding-right: 0;
+        }
+
+        .chart {
+            min-width: 0;
+        }
+
+        .chart-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        /* Barras horizontais */
+
+        .bars {
+            display: grid;
+            gap: 10px;
+        }
+
+        .barrow {
+            display: grid;
+
+            grid-template-columns:
+                minmax(125px, 1.25fr)
+                minmax(55px, 1fr)
+                66px;
+
+            gap: 9px;
+            align-items: center;
+            min-height: 23px;
+        }
+
+        .barlabel {
+            font-size: 16px;
+            line-height: 1.12;
+            overflow-wrap: anywhere;
+        }
+
+        .track {
+            height: 12px;
+            background: #242424;
+            border-left: 1px solid #aaa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: var(--v);
+            background: var(--bar);
+
+            transform-origin: left;
+            transform: scaleX(0);
+
+            transition: transform .85s cubic-bezier(.2,.7,.3,1);
+            transition-delay: var(--delay, 0ms);
+        }
+
+        .seen .fill {
+            transform: scaleX(1);
+        }
+
+        .barvalue {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Eixos percentuais */
+
+        .axis {
+            display: grid;
+
+            grid-template-columns:
+                minmax(125px, 1.25fr)
+                minmax(55px, 1fr)
+                66px;
+
+            gap: 9px;
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .axis span:nth-child(2) {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #777;
+            padding-top: 3px;
+        }
+
+        .axis i {
+            font-style: normal;
+        }
+
+        /* Gráfico de pizza */
+
+        .pie-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .pie {
+            width: min(200px, 65%);
+            aspect-ratio: 1;
+            border-radius: 50%;
+
+            background: conic-gradient(var(--stops));
+
+            clip-path: circle(0%);
+            transition: clip-path 1s ease-out;
+
+            position: relative;
+        }
+
+        .seen .pie {
+            clip-path: circle(71%);
+        }
+
+        .pie-legend {
+            width: 100%;
+            display: grid;
+            gap: 8px;
+        }
+
+        .pie-item {
+            display: grid;
+            grid-template-columns: 12px 1fr auto;
+            gap: 9px;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .swatch {
+            width: 12px;
+            height: 12px;
+            border: 1px solid #aaa;
+        }
+
+        .pie-item strong {
+            white-space: nowrap;
+        }
+
+        /* Insights */
+
+        .insight {
+            border-top: 1px solid var(--line);
+            margin: 30px 0 0;
+            padding: 20px 0 0;
+
+            display: flex;
+            gap: 16px;
+            align-items: baseline;
+
+            font-size: clamp(17px, 1.3vw, 24px);
+            line-height: 1.4;
+            font-weight: 650;
+        }
+
+        .insight b {
+            color: var(--accent);
+            font-size: 15px;
+            letter-spacing: .18em;
+            flex-shrink: 0;
+        }
+
+
+        /* =========================================
+           ETAPA 04 — PESQUISA E COMPARAÇÕES
+        ========================================= */
+
+        .compare-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            font-size: 15px;
+            color: #ddd;
+
+            margin-bottom: 12px;
+        }
+
+        .compare-legend [hidden] {
+            display: none;
+        }
+
+        .sample {
+            display: inline-block;
+            width: 19px;
+            height: 11px;
+            margin-right: 6px;
+            background: #eee;
+        }
+
+        .pattern {
+            background: repeating-linear-gradient(
+                135deg,
+                #a0a0a0 0 3px,
+                #454545 3px 6px
+            ) !important;
+        }
+
+        .group {
+            margin-bottom: 9px;
+        }
+
+        .group-name {
+            font-size: 16px;
+            font-weight: 650;
+            margin-bottom: 4px;
+        }
+
+        .group .barrow {
+            grid-template-columns:
+                minmax(85px, .65fr)
+                minmax(50px, 1fr)
+                65px;
+
+            min-height: 20px;
+        }
+
+        .group .barlabel {
+            font-size: 15px;
+        }
+
+        /* Filtro de familiaridade */
+
+        .filter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+
+            margin: 0 0 18px;
+            color: var(--muted);
+        }
+
+        select {
+            background: #171717;
+            border: 1px solid #777;
+            color: #fff;
+            padding: 7px 10px;
+            max-width: 100%;
+        }
+
+        /* Mapa de calor */
+
+        .heat-wrap {
+            overflow-x: auto;
+        }
+
+        .heat {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 3px;
+            table-layout: fixed;
+            min-width: 850px;
+        }
+
+        .heat th {
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.12;
+            overflow-wrap: anywhere;
+        }
+
+        .heat th:first-child {
+            width: 154px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .heat td {
+            height: 43px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+
+            opacity: 0;
+
+            transition: opacity .45s;
+            transition-delay: var(--delay);
+        }
+
+        .seen .heat td {
+            opacity: 1;
+        }
+
+        .heat-key {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #bbb;
+            font-size: 14px;
+
+            margin-top: 8px;
+        }
+
+        .heat-key i {
+            display: block;
+            width: 130px;
+            height: 10px;
+
+            background: linear-gradient(
+                90deg,
+                #252525,
+                #f5f5f5
+            );
+        }
+
+        /* Organização da seção de pesquisa */
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .research-wide {
+            grid-column: 1 / -1;
+            min-width: 0;
+            border-top: 1px solid var(--line);
+            padding-top: 25px;
+        }
+
+        .research-wide .barrow,
+        .research-wide .axis {
+            grid-template-columns:
+                minmax(180px, 1.2fr)
+                minmax(100px, 2fr)
+                75px;
+        }
+
+
+        /* =========================================
+           ETAPA 05 — ENSINO, RISCOS E BENEFÍCIOS
+        ========================================= */
+
+        .feature .number {
+            font-size: clamp(45px, 5vw, 90px);
+            font-weight: 850;
+            letter-spacing: -.06em;
+            line-height: 1;
+        }
+
+        .feature .number em {
+            font-size: .47em;
+            font-style: normal;
+            color: #aaa;
+        }
+
+        .feature p {
+            font-size: 20px;
+            color: #ddd;
+        }
+
+        .feature .meta {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .feature .metric-rule {
+            width: 45px;
+            height: 3px;
+            background: var(--accent);
+            margin: 20px 0;
+        }
+
+        /* Gráficos extensos */
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .stack-grid .chart + .chart {
+            border-top: 1px solid var(--line);
+            padding-top: 30px;
+        }
+
+        .stack-grid .barrow,
+        .stack-grid .axis {
+            grid-template-columns:
+                minmax(180px, 1.2fr)
+                minmax(100px, 2fr)
+                75px;
+        }
+
+        .stack-grid .barrow {
+            min-height: 32px;
+        }
+
+        .stack-grid .bars {
+            gap: 12px;
+        }
+
+        .stack-grid .track {
+            height: 16px;
+        }
+
+
+        /* =========================================
+           ETAPA 06 — GESTÃO, PROPOSTAS E MÉTODO
+        ========================================= */
+
+        #s5 .grid {
+            row-gap: 40px;
+        }
+
+        /* Citações */
+
+        .quotes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .quote {
+            border: 1px solid #555;
+            border-top: 2px solid var(--accent);
+            padding: 15px 18px;
+            background: #ffffff05;
+        }
+
+        .quote p {
+            font-size: 17px;
+            line-height: 1.35;
+            margin: 0 0 10px;
+        }
+
+        .quote small {
+            color: #bbb;
+            font-size: 13px;
+        }
+
+        .quote-mark {
+            font-size: 38px;
+            line-height: .7;
+            color: var(--accent);
+            display: block;
+        }
+
+        /* Síntese geral */
+
+        .summary-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
+
+        .summary-metrics .metric {
+            border-bottom: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            padding: 20px;
+        }
+
+        .summary-metrics .number {
+            font-size: clamp(36px, 4vw, 76px);
+        }
+
+        /* Pontos para discussão */
+
+        .nextsteps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .step {
+            border-top: 2px solid #777;
+            padding-top: 12px;
+            font-size: 17px;
+        }
+
+        .step b {
+            display: block;
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .screen-note {
+            font-size: 14px;
+            color: #bbb;
+            margin: 12px 0 0;
+        }
+
+        /* Metodologia */
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 40px;
+        }
+
+        .method-grid table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 17px;
+        }
+
+        .method-grid th,
+        .method-grid td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #444;
+            text-align: left;
+        }
+
+        .method-grid td:last-child,
+        .method-grid th:last-child {
+            text-align: right;
+        }
+
+        .method-grid p {
+            font-size: 19px;
+            color: #ddd;
+        }
+
+        .method-grid h3 {
+            margin-top: 10px;
+        }
+
+        /* Rodapé institucional */
+
+        footer {
+            margin-top: 30px;
+            border-top: 1px solid #555;
+            padding-top: 18px;
+
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           ETAPA 07 — INTERATIVIDADE E ANIMAÇÕES
+        ========================================= */
+
+        /* Barra de progresso */
+
+        .progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: #282828;
+        }
+
+        .progress i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+        }
+
+        /* Tela cheia */
+
+        .fullscreen {
+            background: transparent;
+            border: 1px solid #666;
+            color: #fff;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+
+        .fullscreen:hover {
+            background: #222;
+        }
+
+        /* Botões de informações */
+
+        .info {
+            flex-shrink: 0;
+            background: #fff;
+            color: #0a0a0a;
+
+            border: 0;
+            padding: 8px 13px;
+
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .17em;
+
+            white-space: nowrap;
+        }
+
+        .info:hover {
+            background: #d9d9d9;
+        }
+
+        /* Tooltip */
+
+        .tooltip {
+            position: fixed;
+            z-index: 80;
+
+            background: #fff;
+            color: #111;
+
+            padding: 9px 12px;
+            max-width: 330px;
+
+            pointer-events: none;
+
+            font-size: 15px;
+            font-weight: 650;
+
+            box-shadow: 0 3px 18px #0008;
+        }
+
+        .tooltip[hidden] {
+            display: none;
+        }
+
+        /* Painel lateral */
+
+        dialog {
+            position: fixed;
+            inset: 0 0 0 auto;
+
+            margin: 0;
+
+            height: 100%;
+            max-height: 100%;
+
+            width: min(530px, 100%);
+            max-width: 100%;
+
+            padding: 36px;
+
+            border: 0;
+            border-left: 1px solid #555;
+
+            background: #151515;
+            color: #fff;
+
+            overflow: auto;
+        }
+
+        dialog::backdrop {
+            background: #0009;
+        }
+
+        dialog h2 {
+            font-size: 36px;
+            margin-top: 28px;
+        }
+
+        dialog h3 {
+            font-size: 19px;
+            color: #ddd;
+            margin-top: 25px;
+        }
+
+        dialog p {
+            font-size: 18px;
+            color: #eee;
+        }
+
+        .close {
+            background: #fff;
+            color: #111;
+            border: 0;
+            padding: 8px 15px;
+            float: right;
+        }
+
+        .close:hover {
+            background: #ddd;
+        }
+
+        /* Animações de entrada */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .55s, transform .55s;
+        }
+
+        .seen .reveal,
+        .reveal.seen {
+            opacity: 1;
+            transform: none;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+
+        /* =========================================
+           RESPONSIVIDADE
+        ========================================= */
+
+        @media (min-width: 1500px) {
+
+            .barrow {
+                min-height: 27px;
+            }
+
+            .heat th {
+                font-size: 16px;
+            }
+
+            .heat td {
+                font-size: 16px;
+                height: 43px;
+            }
+
+            .meta,
+            .axis,
+            .screen-note,
+            .quote small,
+            .heat-key,
+            nav a,
+            .kicker,
+            .header-sub,
+            .info,
+            .metric small,
+            .step b,
+            .insight b,
+            .hero-bottom,
+            .feature .meta,
+            .method-grid table,
+            footer {
+                font-size: 16px;
+            }
+
+            .barlabel,
+            .barvalue,
+            .group .barlabel {
+                font-size: 17px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .screen {
+                padding-bottom: 46px;
+            }
+
+        }
+
+        @media (max-width: 1100px) {
+
+            .header-sub {
+                display: none;
+            }
+
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .research-wide {
+                grid-column: auto;
+            }
+
+            .grid.three {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .grid.three > .chart:last-child {
+                border-left: 0;
+                padding-left: 0;
+            }
+
+            .screen {
+                justify-content: flex-start;
+            }
+
+            .method-grid {
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            :root {
+                --header: 96px;
+                --pad: 20px;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 3px;
+                justify-content: space-between;
+                padding: 8px var(--pad);
+            }
+
+            header .logo {
+                min-height: 28px;
+                font-size: 12px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                overflow: auto;
+            }
+
+            nav a {
+                padding: 5px 7px;
+            }
+
+            .grid,
+            .grid.three,
+            .metrics,
+            .summary-metrics,
+            .quotes,
+            .nextsteps,
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid > .chart,
+            .grid > .feature,
+            .grid.three > .chart:last-child {
+                border-left: 0;
+                border-top: 1px solid var(--line);
+                padding: 18px 0 0;
+            }
+
+            .grid > .chart:first-child,
+            .grid > .feature:first-child {
+                border-top: 0;
+                padding: 0;
+            }
+
+            .metric,
+            .metric:first-child {
+                padding: 18px 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .summary-metrics {
+                border: 0;
+            }
+
+            .summary-metrics .metric {
+                border-right: 0;
+                padding: 18px 0;
+            }
+
+            .insight {
+                display: block;
+            }
+
+            .insight b {
+                display: block;
+                margin-bottom: 8px;
+            }
+
+            .hero-bottom,
+            footer {
+                flex-direction: column;
+            }
+
+            .barrow,
+            .axis,
+            .research-wide .barrow,
+            .research-wide .axis,
+            .stack-grid .barrow,
+            .stack-grid .axis {
+                grid-template-columns:
+                    minmax(110px, 1.1fr)
+                    minmax(40px, 1fr)
+                    61px;
+            }
+
+            .screen {
+                padding-top: calc(var(--header) + 22px);
+            }
+
+            h1 {
+                font-size: 72px;
+            }
+
+            .pie-layout {
+                align-items: flex-start;
+            }
+
+            .pie {
+                width: 170px;
+            }
+
+            .chart-head {
+                flex-wrap: wrap;
+            }
+
+            .fullscreen {
+                font-size: 12px;
+            }
+
+            dialog {
+                padding: 22px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .fill {
+                transform: none;
+            }
+
+            .pie {
+                clip-path: none;
+            }
+
+            .heat td {
+                opacity: 1;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    
+    <!-- =========================================
+         CABEÇALHO
+    ========================================= -->
+
     <header>
+
         <div class="progress"
-            role="progressbar"
-            aria-label="Progresso da apresentação"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0">
+             role="progressbar"
+             aria-label="Progresso da apresentação"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
 
             <i></i>
 
         </div>
 
-        <a href="#s0" class="logo">
-            LOGO UFJF
+        <a href="#s0"
+           class="logo"
+           aria-label="Abertura, UFJF">
+
+            <span>LOGO UFJF</span>
+
         </a>
 
-        <nav id="nav" aria-label="Seções da apresentação">
-
-            <a href="#s0" title="Abertura">00</a>
-            <a href="#s1" title="Quem respondeu">01</a>
-            <a href="#s2" title="Pesquisa">02</a>
-            <a href="#s3" title="Ensino">03</a>
-            <a href="#s4" title="Riscos e benefícios">04</a>
-            <a href="#s5" title="Gestão e sigilo">05</a>
-            <a href="#s6" title="Propostas">06</a>
-            <a href="#s7" title="Síntese">07</a>
-            <a href="#s8" title="Método">08</a>
-
+        <nav id="nav"
+             aria-label="Seções da apresentação">
         </nav>
 
         <div class="header-sub">
+
             Instituto de Ciências Humanas · UFJF
+
         </div>
 
         <button class="fullscreen"
@@ -56,1814 +1398,22 @@
                 title="Tela cheia (F)"
                 aria-label="Alternar tela cheia">
 
-            ⛶ Tela cheia
+            ⛶ <span>Tela cheia</span>
 
         </button>
 
     </header>
 
 
-    <main id="main">
+    <!-- Conteúdo principal -->
 
-        <section id="s0" class="screen">
+    <main id="main"></main>
 
-            <p class="kicker">
-                <b>00</b> Consulta institucional · ICH / UFJF
-            </p>
 
-            <h1>
-                IA no ICH<span class="accent">.</span>
-            </h1>
+    <!-- Painel de informações -->
 
-            <p class="lead">
-                Consulta à comunidade para a Política de IA da UFJF
-            </p>
-
-            <div class="metrics">
-
-                <div class="metric">
-
-                    <div class="iconcircle">
-                        <svg viewBox="0 0 28 28">
-                            <circle cx="14" cy="8" r="4"/>
-                            <path d="M5 26v-5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5"/>
-                        </svg>
-                    </div>
-
-                    <strong class="number">71</strong>
-
-                    <p>Respostas válidas</p>
-
-                    <small>72 recebidas · 1 teste removido</small>
-
-                </div>
-
-                <div class="metric">
-
-                    <div class="iconcircle">
-                        <svg viewBox="0 0 28 28">
-                            <path d="M3 10 14 4l11 6-11 6-11-6Z"/>
-                            <path d="M7 13v7c4 4 10 4 14 0v-7"/>
-                            <path d="M25 10v10"/>
-                        </svg>
-                    </div>
-
-                    <strong class="number">94,4%</strong>
-
-                    <p>Docentes</p>
-
-                    <small>67 de 71 respondentes</small>
-
-                </div>
-
-                <div class="metric">
-
-                    <div class="iconcircle">
-                        <svg viewBox="0 0 28 28">
-                            <rect x="6" y="6" width="16" height="16" rx="3"/>
-                            <path d="M10 11h8m-8 4h8m-4 3v4"/>
-                            <path d="M10 2v4m8-4v4M2 10h4m-4 8h4"/>
-                            <path d="M22 10h4m-4 8h4M10 22v4m8-4v4"/>
-                        </svg>
-                    </div>
-
-                    <strong class="number">93%</strong>
-
-                    <p>Já usaram IA</p>
-
-                    <small>66 de 71 respondentes</small>
-
-                </div>
-
-            </div>
-
-            <div class="hero-bottom">
-                <span>
-                    Fonte: formulário consultivo, 71 respostas válidas.
-                </span>
-                <a href="#s1">Explorar os resultados ↓</a>
-                <span>↑ ↓ navegar · F tela cheia</span>
-            </div>
-
-        </section>
-
-
-
-        <section id="s1" class="screen">
-
-            <p class="kicker">
-                <b>01</b> Quem respondeu
-            </p>
-
-            <h2>Quem respondeu</h2>
-
-            <p class="lead">
-                Perfil institucional, departamentos e familiaridade com IA.
-            </p>
-
-            <div class="grid three">
-
-                <!-- Gráfico de pizza -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Perfil dos participantes</h3>
-                            <p class="meta">n=71</p>
-                        </div>
-                    </div>
-
-                    <div class="pie-layout">
-
-                        <div class="pie"
-                            role="img"
-                            aria-label="Docentes 94,4%; técnicos 4,2%; discentes 1,4%">
-                        </div>
-
-                        <div class="pie-legend">
-
-                            <div class="pie-item"
-                                data-tip="Docentes: 67 de 71 (94,4%)">
-
-                                <i class="swatch white"></i>
-                                <span>Docente</span>
-                                <strong>94,4% · 67</strong>
-
-                            </div>
-
-                            <div class="pie-item"
-                                data-tip="Técnicos: 3 de 71 (4,2%)">
-
-                                <i class="swatch gray"></i>
-                                <span>Técnico-administrativo</span>
-                                <strong>4,2% · 3</strong>
-
-                            </div>
-
-                            <div class="pie-item"
-                                data-tip="Discentes: 1 de 71 (1,4%)">
-
-                                <i class="swatch dark"></i>
-                                <span>Discente de pós-graduação</span>
-                                <strong>1,4% · 1</strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Departamentos -->
-
-                <article class="chart" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Departamentos</h3>
-                            <p class="meta">n=68</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="20">
-                            <span>História</span>
-                            <i class="track" style="--p:29.4%"></i>
-                            <strong>29,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="14">
-                            <span>Ciências Sociais</span>
-                            <i class="track" style="--p:20.6%"></i>
-                            <strong>20,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="9">
-                            <span>Ciências da Religião</span>
-                            <i class="track" style="--p:13.2%"></i>
-                            <strong>13,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="9">
-                            <span>Geociências</span>
-                            <i class="track" style="--p:13.2%"></i>
-                            <strong>13,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Psicologia</span>
-                            <i class="track" style="--p:11.8%"></i>
-                            <strong>11,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Filosofia</span>
-                            <i class="track" style="--p:7.4%"></i>
-                            <strong>7,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Turismo</span>
-                            <i class="track" style="--p:4.4%"></i>
-                            <strong>4,4%</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="axis">
-                        <div><span>0%</span><span>50%</span><span>100%</span></div>
-                    </div>
-
-                </article>
-
-
-                <!-- Familiaridade com IA -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Familiaridade com IA</h3>
-                            <p class="meta">n=71</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="36">
-                            <span>Uso frequente</span>
-                            <i class="track" style="--p:50.7%"></i>
-                            <strong>50,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="25">
-                            <span>Usei muito pouco</span>
-                            <i class="track" style="--p:35.2%"></i>
-                            <strong>35,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Nunca usei</span>
-                            <i class="track" style="--p:7%"></i>
-                            <strong>7,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Uso diário</span>
-                            <i class="track" style="--p:7%"></i>
-                            <strong>7,0%</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="axis">
-                        <div><span>0%</span><span>50%</span><span>100%</span></div>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    57,7% dos participantes utilizam IA frequentemente
-                    ou diariamente, enquanto 42,3% possuem pouca ou
-                    nenhuma experiência com essas ferramentas.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <section id="s2" class="screen">
-
-            <p class="kicker">
-                <b>02</b> Pesquisa
-            </p>
-
-            <h2>Como a IA é usada na pesquisa</h2>
-
-            <p class="lead">
-                Atividades declaradas, familiaridade e diferenças entre áreas.
-            </p>
-
-            <div class="research-grid">
-
-                <!-- Atividades de pesquisa -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Atividades de pesquisa</h3>
-                            <p class="meta">n=71 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="41">
-                            <span>Tradução de textos</span>
-                            <i class="track" style="--p:57.7%"></i>
-                            <strong>57,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="36">
-                            <span>Levantamento bibliográfico</span>
-                            <i class="track" style="--p:50.7%"></i>
-                            <strong>50,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="29">
-                            <span>Revisão de textos</span>
-                            <i class="track" style="--p:40.8%"></i>
-                            <strong>40,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="20">
-                            <span>Síntese de textos</span>
-                            <i class="track" style="--p:28.2%"></i>
-                            <strong>28,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="19">
-                            <span>Transcrição</span>
-                            <i class="track" style="--p:26.8%"></i>
-                            <strong>26,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Revisão bibliográfica</span>
-                            <i class="track" style="--p:21.1%"></i>
-                            <strong>21,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="14">
-                            <span>Geração de ideias</span>
-                            <i class="track" style="--p:19.7%"></i>
-                            <strong>19,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Análise de dados</span>
-                            <i class="track" style="--p:11.3%"></i>
-                            <strong>11,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Outras atividades</span>
-                            <i class="track" style="--p:11.3%"></i>
-                            <strong>11,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Nunca utilizei</span>
-                            <i class="track" style="--p:11.3%"></i>
-                            <strong>11,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="2">
-                            <span>Redação parcial</span>
-                            <i class="track" style="--p:2.8%"></i>
-                            <strong>2,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="0">
-                            <span>Redação total</span>
-                            <i class="track" style="--p:0%"></i>
-                            <strong>0,0%</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="axis">
-                        <div><span>0%</span><span>50%</span><span>100%</span></div>
-                    </div>
-
-                </article>
-
-
-                <!-- Comparação por familiaridade -->
-
-                <article class="chart comparison" data-base="30 × 41">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Três usos por familiaridade</h3>
-                            <p class="meta">n=30 × n=41</p>
-                        </div>
-                    </div>
-
-                    <div class="compare-legend">
-
-                        <span data-series="0">
-                            <i class="sample pattern"></i>
-                            Baixo ou nenhum uso
-                        </span>
-
-                        <span data-series="1">
-                            <i class="sample"></i>
-                            Frequente ou diário
-                        </span>
-
-                    </div>
-
-                    <div class="group">
-
-                        <h4>Tradução</h4>
-
-                        <div class="barrow"
-                            data-series="0" data-base="30" data-count="10">
-
-                            <span>Baixo/nenhum</span>
-                            <i class="track pattern" style="--p:33.3%"></i>
-                            <strong>33,3%</strong>
-
-                        </div>
-
-                        <div class="barrow"
-                            data-series="1" data-base="41" data-count="31">
-
-                            <span>Frequente/diário</span>
-                            <i class="track" style="--p:75.6%"></i>
-                            <strong>75,6%</strong>
-
-                        </div>
-
-                    </div>
-
-                    <div class="group">
-
-                        <h4>Levantamento bibliográfico</h4>
-
-                        <div class="barrow"
-                            data-series="0" data-base="30" data-count="8">
-
-                            <span>Baixo/nenhum</span>
-                            <i class="track pattern" style="--p:26.7%"></i>
-                            <strong>26,7%</strong>
-
-                        </div>
-
-                        <div class="barrow"
-                            data-series="1" data-base="41" data-count="28">
-
-                            <span>Frequente/diário</span>
-                            <i class="track" style="--p:68.3%"></i>
-                            <strong>68,3%</strong>
-
-                        </div>
-
-                    </div>
-
-                    <div class="group">
-
-                        <h4>Revisão de textos</h4>
-
-                        <div class="barrow"
-                            data-series="0" data-base="30" data-count="7">
-
-                            <span>Baixo/nenhum</span>
-                            <i class="track pattern" style="--p:23.3%"></i>
-                            <strong>23,3%</strong>
-
-                        </div>
-
-                        <div class="barrow"
-                            data-series="1" data-base="41" data-count="22">
-
-                            <span>Frequente/diário</span>
-                            <i class="track" style="--p:53.7%"></i>
-                            <strong>53,7%</strong>
-
-                        </div>
-
-                    </div>
-
-                    <div class="axis">
-                        <div><span>0%</span><span>50%</span><span>100%</span></div>
-                    </div>
-
-                </article>
-
-
-                <!-- Mapa de calor -->
-
-                <article class="chart wide" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Atividades de pesquisa por departamento</h3>
-                            <p class="meta">n=68 · Percentual do departamento</p>
-                        </div>
-                    </div>
-
-                    <div class="heat-wrap">
-
-                        <table class="heat">
-
-                            <thead>
-                                <tr>
-                                    <th>Departamento</th>
-                                    <th>Levantamento</th>
-                                    <th>Rev. bibliográfica</th>
-                                    <th>Síntese</th>
-                                    <th>Análise de dados</th>
-                                    <th>Tradução</th>
-                                    <th>Rev. de textos</th>
-                                    <th>Ideias</th>
-                                    <th>Transcrição</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                <tr data-base="20">
-                                    <th>História (20)</th>
-                                    <td class="light" style="--v:55">55%</td>
-                                    <td style="--v:30">30%</td>
-                                    <td style="--v:30">30%</td>
-                                    <td style="--v:10">10%</td>
-                                    <td class="light" style="--v:85">85%</td>
-                                    <td class="light" style="--v:55">55%</td>
-                                    <td style="--v:20">20%</td>
-                                    <td style="--v:30">30%</td>
-                                </tr>
-
-                                <tr data-base="14">
-                                    <th>Ciências Sociais (14)</th>
-                                    <td class="light" style="--v:57.1">57,1%</td>
-                                    <td style="--v:28.6">28,6%</td>
-                                    <td style="--v:28.6">28,6%</td>
-                                    <td style="--v:14.3">14,3%</td>
-                                    <td class="light" style="--v:64.3">64,3%</td>
-                                    <td style="--v:35.7">35,7%</td>
-                                    <td style="--v:21.4">21,4%</td>
-                                    <td style="--v:35.7">35,7%</td>
-                                </tr>
-
-                                <tr data-base="9">
-                                    <th>Ciências da Religião (9)</th>
-                                    <td class="light" style="--v:44.4">44,4%</td>
-                                    <td style="--v:11.1">11,1%</td>
-                                    <td style="--v:22.2">22,2%</td>
-                                    <td style="--v:0">0%</td>
-                                    <td style="--v:22.2">22,2%</td>
-                                    <td style="--v:33.3">33,3%</td>
-                                    <td style="--v:11.1">11,1%</td>
-                                    <td style="--v:11.1">11,1%</td>
-                                </tr>
-
-                                <tr data-base="9">
-                                    <th>Geociências (9)</th>
-                                    <td class="light" style="--v:66.7">66,7%</td>
-                                    <td style="--v:22.2">22,2%</td>
-                                    <td class="light" style="--v:55.6">55,6%</td>
-                                    <td style="--v:11.1">11,1%</td>
-                                    <td class="light" style="--v:55.6">55,6%</td>
-                                    <td class="light" style="--v:55.6">55,6%</td>
-                                    <td style="--v:11.1">11,1%</td>
-                                    <td style="--v:33.3">33,3%</td>
-                                </tr>
-
-                                <tr data-base="8">
-                                    <th>Psicologia (8)</th>
-                                    <td style="--v:25">25%</td>
-                                    <td style="--v:12.5">12,5%</td>
-                                    <td style="--v:12.5">12,5%</td>
-                                    <td style="--v:0">0%</td>
-                                    <td class="light" style="--v:62.5">62,5%</td>
-                                    <td style="--v:25">25%</td>
-                                    <td style="--v:25">25%</td>
-                                    <td style="--v:12.5">12,5%</td>
-                                </tr>
-
-                                <tr data-base="5">
-                                    <th>Filosofia (5)</th>
-                                    <td class="light" style="--v:60">60%</td>
-                                    <td style="--v:0">0%</td>
-                                    <td style="--v:20">20%</td>
-                                    <td style="--v:0">0%</td>
-                                    <td style="--v:20">20%</td>
-                                    <td class="light" style="--v:40">40%</td>
-                                    <td style="--v:20">20%</td>
-                                    <td style="--v:20">20%</td>
-                                </tr>
-
-                                <tr data-base="3">
-                                    <th>Turismo (3)</th>
-                                    <td class="light" style="--v:66.7">66,7%</td>
-                                    <td style="--v:33.3">33,3%</td>
-                                    <td style="--v:33.3">33,3%</td>
-                                    <td class="light" style="--v:100">100%</td>
-                                    <td class="light" style="--v:66.7">66,7%</td>
-                                    <td style="--v:33.3">33,3%</td>
-                                    <td class="light" style="--v:66.7">66,7%</td>
-                                    <td class="light" style="--v:66.7">66,7%</td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <div class="heat-key">
-                        0% <i></i> 100% · Intensidade da proporção
-                    </div>
-
-                </article>
-
-
-                <!-- Uso frequente por departamento -->
-
-                <article class="chart wide" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Uso frequente ou diário por departamento</h3>
-                            <p class="meta">Percentual dentro de cada departamento</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-base="3" data-count="3">
-                            <span>Turismo</span>
-                            <i class="track" style="--p:100%"></i>
-                            <strong>100%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="20" data-count="14">
-                            <span>História</span>
-                            <i class="track" style="--p:70%"></i>
-                            <strong>70,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="9" data-count="6">
-                            <span>Geociências</span>
-                            <i class="track" style="--p:66.7%"></i>
-                            <strong>66,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="14" data-count="9">
-                            <span>Ciências Sociais</span>
-                            <i class="track" style="--p:64.3%"></i>
-                            <strong>64,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="9" data-count="4">
-                            <span>Ciências da Religião</span>
-                            <i class="track" style="--p:44.4%"></i>
-                            <strong>44,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="5" data-count="2">
-                            <span>Filosofia</span>
-                            <i class="track" style="--p:40%"></i>
-                            <strong>40,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-base="8" data-count="3">
-                            <span>Psicologia</span>
-                            <i class="track" style="--p:37.5%"></i>
-                            <strong>37,5%</strong>
-                        </div>
-
-                    </div>
-
-                    <div class="axis">
-                        <div><span>0%</span><span>50%</span><span>100%</span></div>
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    A inteligência artificial aparece principalmente
-                    como ferramenta de apoio à pesquisa, especialmente
-                    na tradução, levantamento bibliográfico e revisão
-                    textual. Apenas dois participantes indicaram redação
-                    parcial e nenhum indicou redação total.
-
-                    As diferenças entre departamentos devem ser
-                    interpretadas considerando o tamanho de suas amostras.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section id="s3" class="screen">
-
-            <p class="kicker">
-                <b>03</b> Ensino
-            </p>
-
-            <h2>IA no ensino</h2>
-
-            <p class="lead">
-                Orientação aos estudantes e práticas de ensino mais apoiadas.
-            </p>
-
-            <div class="grid three">
-
-                <!-- Orientação docente -->
-
-                <article class="chart" data-base="67">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Orientação aos estudantes</h3>
-                            <p class="meta">n=67 docentes</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="36">
-                            <span>Orientações informais</span>
-                            <i class="track" style="--p:53.7%"></i>
-                            <strong>53,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="16">
-                            <span>Tema nunca tratado</span>
-                            <i class="track" style="--p:23.9%"></i>
-                            <strong>23,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Uso livre</span>
-                            <i class="track" style="--p:4.5%"></i>
-                            <strong>4,5%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="1">
-                            <span>Uso proibido por regra geral</span>
-                            <i class="track" style="--p:1.5%"></i>
-                            <strong>1,5%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="1">
-                            <span>Política clara e formalizada</span>
-                            <i class="track" style="--p:1.5%"></i>
-                            <strong>1,5%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="10">
-                            <span>Outras</span>
-                            <i class="track" style="--p:14.9%"></i>
-                            <strong>14,9%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Práticas de ensino -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Prática de ensino mais apoiada</h3>
-                            <p class="meta">n=71</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="35">
-                            <span>Uso crítico e transparente</span>
-                            <i class="track" style="--p:49.3%"></i>
-                            <strong>49,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="13">
-                            <span>IA como conteúdo de estudo</span>
-                            <i class="track" style="--p:18.3%"></i>
-                            <strong>18,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Restrição em avaliações</span>
-                            <i class="track" style="--p:5.6%"></i>
-                            <strong>5,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>IA como ferramenta auxiliar docente</span>
-                            <i class="track" style="--p:5.6%"></i>
-                            <strong>5,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Outras</span>
-                            <i class="track" style="--p:21.1%"></i>
-                            <strong>21,1%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Destaque -->
-
-                <div class="feature">
-
-                    <p class="kicker">Destaque</p>
-
-                    <strong class="number">1 de 67</strong>
-
-                    <div class="metric-rule"></div>
-
-                    <p>
-                        Docentes com política clara e formalizada.
-                    </p>
-
-                    <p class="meta">
-                        Base: 67 docentes.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    77,6% dos docentes participantes adotam orientações
-                    informais ou nunca trataram do tema. A preferência
-                    pelo uso crítico e transparente reforça a importância
-                    da formação e da elaboração de diretrizes institucionais.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section id="s4" class="screen">
-
-            <p class="kicker">
-                <b>04</b> Riscos e benefícios
-            </p>
-
-            <h2>Riscos e benefícios na pesquisa</h2>
-
-            <p class="lead">
-                Respostas abertas classificadas por temas.
-                Um participante pode citar várias categorias.
-            </p>
-
-            <div class="stack-grid">
-
-                <!-- Riscos -->
-
-                <article class="chart" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Riscos percebidos</h3>
-                            <p class="meta">n=68 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="30">
-                            <span>Autonomia e pensamento crítico</span>
-                            <i class="track" style="--p:44.1%"></i>
-                            <strong>44,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="22">
-                            <span>Autoria, plágio e terceirização</span>
-                            <i class="track" style="--p:32.4%"></i>
-                            <strong>32,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="19">
-                            <span>Erros e referências falsas</span>
-                            <i class="track" style="--p:27.9%"></i>
-                            <strong>27,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Padronização e superficialidade</span>
-                            <i class="track" style="--p:22.1%"></i>
-                            <strong>22,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Transparência e integridade científica</span>
-                            <i class="track" style="--p:22.1%"></i>
-                            <strong>22,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="13">
-                            <span>Formação e habilidades acadêmicas</span>
-                            <i class="track" style="--p:19.1%"></i>
-                            <strong>19,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="10">
-                            <span>Criatividade e inovação</span>
-                            <i class="track" style="--p:14.7%"></i>
-                            <strong>14,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Vieses e preconceitos</span>
-                            <i class="track" style="--p:11.8%"></i>
-                            <strong>11,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Desumanização da pesquisa</span>
-                            <i class="track" style="--p:7.4%"></i>
-                            <strong>7,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Privacidade e proteção de dados</span>
-                            <i class="track" style="--p:4.4%"></i>
-                            <strong>4,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Despreparo e falta de regulamentação</span>
-                            <i class="track" style="--p:4.4%"></i>
-                            <strong>4,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Produtivismo e pressão acadêmica</span>
-                            <i class="track" style="--p:4.4%"></i>
-                            <strong>4,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="2">
-                            <span>Fiscalização e detecção</span>
-                            <i class="track" style="--p:2.9%"></i>
-                            <strong>2,9%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Benefícios -->
-
-                <article class="chart" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Benefícios percebidos</h3>
-                            <p class="meta">n=68 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="31">
-                            <span>Agilidade e produtividade</span>
-                            <i class="track" style="--p:45.6%"></i>
-                            <strong>45,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="22">
-                            <span>Pesquisa bibliográfica</span>
-                            <i class="track" style="--p:32.4%"></i>
-                            <strong>32,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="20">
-                            <span>Organização de informações</span>
-                            <i class="track" style="--p:29.4%"></i>
-                            <strong>29,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="20">
-                            <span>Tradução e transcrição</span>
-                            <i class="track" style="--p:29.4%"></i>
-                            <strong>29,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="18">
-                            <span>Síntese e revisão textual</span>
-                            <i class="track" style="--p:26.5%"></i>
-                            <strong>26,5%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="14">
-                            <span>Análise de dados</span>
-                            <i class="track" style="--p:20.6%"></i>
-                            <strong>20,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="11">
-                            <span>Apoio operacional e administrativo</span>
-                            <i class="track" style="--p:16.2%"></i>
-                            <strong>16,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="7">
-                            <span>Recursos visuais</span>
-                            <i class="track" style="--p:10.3%"></i>
-                            <strong>10,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="7">
-                            <span>Apoio à formulação de ideias</span>
-                            <i class="track" style="--p:10.3%"></i>
-                            <strong>10,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Formatação de trabalhos</span>
-                            <i class="track" style="--p:7.4%"></i>
-                            <strong>7,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Foco na análise crítica</span>
-                            <i class="track" style="--p:5.9%"></i>
-                            <strong>5,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Ampliação metodológica e inovação</span>
-                            <i class="track" style="--p:5.9%"></i>
-                            <strong>5,9%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    A economia de tempo e o aumento da produtividade
-                    são os benefícios mais percebidos. Em contrapartida,
-                    a perda de autonomia, a terceirização da autoria e
-                    as referências falsas aparecem entre as principais
-                    preocupações dos participantes.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <section id="s5" class="screen">
-
-            <p class="kicker"><b>05</b> Gestão e sigilo</p>
-
-            <h2>Gestão, sigilo e Portaria do CNPq</h2>
-
-            <p class="lead">
-                Percepção de riscos e posicionamentos sobre normas
-                e proteção de documentos.
-            </p>
-
-            <div class="grid">
-
-                <!-- Riscos na gestão -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Riscos na gestão</h3>
-                            <p class="meta">n=71 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="54">
-                            <span>Informações enviesadas</span>
-                            <i class="track" style="--p:76.1%"></i>
-                            <strong>76,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="36">
-                            <span>Violações de sigilo</span>
-                            <i class="track" style="--p:50.7%"></i>
-                            <strong>50,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="32">
-                            <span>Precarização do trabalho</span>
-                            <i class="track" style="--p:45.1%"></i>
-                            <strong>45,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Sem riscos</span>
-                            <i class="track" style="--p:7%"></i>
-                            <strong>7,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Outros</span>
-                            <i class="track" style="--p:7%"></i>
-                            <strong>7,0%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Documentos sigilosos -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Proibição de IA em documentos sigilosos</h3>
-                            <p class="meta">n=71</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="36">
-                            <span>Concorda totalmente</span>
-                            <i class="track" style="--p:50.7%"></i>
-                            <strong>50,7%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Com ressalvas ou condições</span>
-                            <i class="track" style="--p:21.1%"></i>
-                            <strong>21,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="19">
-                            <span>Sem posição definida</span>
-                            <i class="track" style="--p:26.8%"></i>
-                            <strong>26,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="1">
-                            <span>Sugere plataformas institucionais seguras</span>
-                            <i class="track" style="--p:1.4%"></i>
-                            <strong>1,4%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Comparação por familiaridade -->
-
-                <article class="chart comparison" data-base="30 × 41">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Concordância total por familiaridade</h3>
-                            <p class="meta">n=30 × n=41</p>
-                        </div>
-                    </div>
-
-                    <div class="compare-legend">
-
-                        <span data-series="0">
-                            <i class="sample pattern"></i>
-                            Baixo ou nenhum uso
-                        </span>
-
-                        <span data-series="1">
-                            <i class="sample"></i>
-                            Frequente ou diário
-                        </span>
-
-                    </div>
-
-                    <div class="group">
-
-                        <h4>Concordam totalmente com a proibição</h4>
-
-                        <div class="barrow"
-                            data-series="0" data-base="30" data-count="22">
-
-                            <span>Baixo/nenhum</span>
-                            <i class="track pattern" style="--p:73.3%"></i>
-                            <strong>73,3%</strong>
-
-                        </div>
-
-                        <div class="barrow"
-                            data-series="1" data-base="41" data-count="14">
-
-                            <span>Frequente/diário</span>
-                            <i class="track" style="--p:34.1%"></i>
-                            <strong>34,1%</strong>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Portaria CNPq -->
-
-                <article class="chart" data-base="68">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Avaliação da Portaria do CNPq</h3>
-                            <p class="meta">n=68</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="30">
-                            <span>Adequada, com desafios de implementação</span>
-                            <i class="track" style="--p:44.1%"></i>
-                            <strong>44,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="19">
-                            <span>Muito adequada</span>
-                            <i class="track" style="--p:27.9%"></i>
-                            <strong>27,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="9">
-                            <span>Sem opinião formada</span>
-                            <i class="track" style="--p:13.2%"></i>
-                            <strong>13,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Frágil, depende da honestidade</span>
-                            <i class="track" style="--p:7.4%"></i>
-                            <strong>7,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="3">
-                            <span>Desconheço</span>
-                            <i class="track" style="--p:4.4%"></i>
-                            <strong>4,4%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="2">
-                            <span>Outras</span>
-                            <i class="track" style="--p:2.9%"></i>
-                            <strong>2,9%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    Informações enviesadas e violações de sigilo preocupam
-                    participantes com diferentes níveis de familiaridade.
-                    Usuários frequentes apresentam menor concordância
-                    integral com a proibição. A Portaria do CNPq foi
-                    avaliada favoravelmente por 49 dos 68 respondentes,
-                    embora existam desafios de implementação.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <section id="s6" class="screen">
-
-            <p class="kicker"><b>06</b> Propostas</p>
-
-            <h2>O que a comunidade propõe</h2>
-
-            <p class="lead">
-                Respostas abertas classificadas por temas.
-            </p>
-
-            <div class="grid three">
-
-                <!-- Uso ético -->
-
-                <article class="chart" data-base="71">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Preparar para o uso ético</h3>
-                            <p class="meta">n=71 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="43">
-                            <span>Capacitação e formação</span>
-                            <i class="track" style="--p:60.6%"></i>
-                            <strong>60,6%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="22">
-                            <span>Diretrizes institucionais</span>
-                            <i class="track" style="--p:31%"></i>
-                            <strong>31,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="20">
-                            <span>Comunicação e debate</span>
-                            <i class="track" style="--p:28.2%"></i>
-                            <strong>28,2%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="19">
-                            <span>Pensamento crítico</span>
-                            <i class="track" style="--p:26.8%"></i>
-                            <strong>26,8%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="15">
-                            <span>Integridade acadêmica</span>
-                            <i class="track" style="--p:21.1%"></i>
-                            <strong>21,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="12">
-                            <span>Materiais de orientação</span>
-                            <i class="track" style="--p:16.9%"></i>
-                            <strong>16,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="10">
-                            <span>Integração curricular</span>
-                            <i class="track" style="--p:14.1%"></i>
-                            <strong>14,1%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Transparência -->
-
-                <article class="chart" data-base="47">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Transparência e controle na gestão</h3>
-                            <p class="meta">n=47 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="10">
-                            <span>Declaração e transparência do uso</span>
-                            <i class="track" style="--p:21.3%"></i>
-                            <strong>21,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="9">
-                            <span>Normas e políticas institucionais</span>
-                            <i class="track" style="--p:19.1%"></i>
-                            <strong>19,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="8">
-                            <span>Supervisão e responsabilidade humana</span>
-                            <i class="track" style="--p:17%"></i>
-                            <strong>17,0%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="7">
-                            <span>Auditoria, monitoramento e fiscalização</span>
-                            <i class="track" style="--p:14.9%"></i>
-                            <strong>14,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="6">
-                            <span>Proteção de dados e sigilo</span>
-                            <i class="track" style="--p:12.8%"></i>
-                            <strong>12,8%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- Política do ICH -->
-
-                <article class="chart" data-base="45">
-
-                    <div class="chart-head">
-                        <div>
-                            <h3>Comentários sobre a política do ICH</h3>
-                            <p class="meta">n=45 · Respostas múltiplas</p>
-                        </div>
-                    </div>
-
-                    <div class="bars">
-
-                        <div class="barrow" data-count="6">
-                            <span>Ética e uso crítico</span>
-                            <i class="track" style="--p:13.3%"></i>
-                            <strong>13,3%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="5">
-                            <span>Capacitação e formação</span>
-                            <i class="track" style="--p:11.1%"></i>
-                            <strong>11,1%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Uso orientado sem proibição generalizada</span>
-                            <i class="track" style="--p:8.9%"></i>
-                            <strong>8,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Transparência e fiscalização</span>
-                            <i class="track" style="--p:8.9%"></i>
-                            <strong>8,9%</strong>
-                        </div>
-
-                        <div class="barrow" data-count="4">
-                            <span>Urgência institucional</span>
-                            <i class="track" style="--p:8.9%"></i>
-                            <strong>8,9%</strong>
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <!-- Citações anônimas -->
-
-            <div class="quotes">
-
-                <article class="quote">
-
-                    <span class="quote-mark">“</span>
-
-                    <p>
-                        Cursos de formação; manuais de orientação
-                        à comunidade acadêmica
-                    </p>
-
-                    <small>Trecho literal de resposta anônima</small>
-
-                </article>
-
-                <article class="quote">
-
-                    <span class="quote-mark">“</span>
-
-                    <p>
-                        Diretrizes que garantam confidencialidade,
-                        revisão humana, responsabilidade e proteção de dados.
-                    </p>
-
-                    <small>Trecho literal de resposta anônima</small>
-
-                </article>
-
-                <article class="quote">
-
-                    <span class="quote-mark">“</span>
-
-                    <p>
-                        Essa é uma política que precisa ser revista
-                        de maneira contínua para não estabelecer regras
-                        que não acompanhem temporalmente os avanços em IA.
-                    </p>
-
-                    <small>Trecho literal de resposta anônima</small>
-
-                </article>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    A capacitação e formação são as demandas mais
-                    recorrentes, mencionadas por 60,6% dos participantes.
-                    As sugestões também destacam a necessidade de normas
-                    claras, espaços de debate, transparência e mecanismos
-                    de supervisão humana.
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <section id="s7" class="screen">
-
-            <p class="kicker"><b>07</b> Síntese</p>
-
-            <h2>Síntese e próximos passos</h2>
-
-            <p class="lead">
-                Seis resultados para orientar a discussão institucional.
-            </p>
-
-            <div class="summary-metrics">
-
-                <div class="metric">
-                    <strong class="number">93%</strong>
-                    <p>Já usaram IA</p>
-                    <small>n=71</small>
-                </div>
-
-                <div class="metric">
-                    <strong class="number">57,7%</strong>
-                    <p>Usam para tradução</p>
-                    <small>n=71</small>
-                </div>
-
-                <div class="metric">
-                    <strong class="number">1 de 67</strong>
-                    <p>Docentes com política formal</p>
-                    <small>n=67</small>
-                </div>
-
-                <div class="metric">
-                    <strong class="number">49,3%</strong>
-                    <p>Preferem uso crítico e transparente</p>
-                    <small>n=71</small>
-                </div>
-
-                <div class="metric">
-                    <strong class="number">76,1%</strong>
-                    <p>Veem risco de informações enviesadas</p>
-                    <small>n=71</small>
-                </div>
-
-                <div class="metric">
-                    <strong class="number">60,6%</strong>
-                    <p>Pedem capacitação</p>
-                    <small>n=71</small>
-                </div>
-
-            </div>
-
-            <h3 class="discussion-title">
-                Pontos para discussão
-            </h3>
-
-            <div class="nextsteps">
-
-                <div class="step">
-                    <b>01</b>
-                    Diretrizes escritas com declaração de uso e revisão humana.
-                </div>
-
-                <div class="step">
-                    <b>02</b>
-                    Formação continuada para docentes, estudantes e técnicos.
-                </div>
-
-                <div class="step">
-                    <b>03</b>
-                    Regras para documentos sigilosos.
-                </div>
-
-                <div class="step">
-                    <b>04</b>
-                    Respeitar diferenças entre áreas.
-                </div>
-
-            </div>
-
-            <div class="insight">
-
-                <b>INSIGHT</b>
-
-                <p>
-                    O cenário identificado não é de rejeição generalizada
-                    nem de aceitação irrestrita da IA. O desafio consiste
-                    em construir condições para uma utilização ética,
-                    crítica, transparente e compatível com os objetivos
-                    acadêmicos.
-                </p>
-
-            </div>
-
-            <p class="screen-note">
-                Propostas para discussão, não decisões institucionais aprovadas.
-            </p>
-
-        </section>
-
-
-
-        <section id="s8" class="screen">
-
-            <p class="kicker"><b>08</b> Método</p>
-
-            <h2>Método</h2>
-
-            <p class="lead">
-                Como interpretar os resultados da consulta.
-            </p>
-
-            <div class="method-grid">
-
-                <div>
-
-                    <h3>Bases por pergunta</h3>
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>Pergunta / análise</th>
-                                <th>Base (n)</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>Respostas válidas, perfil e familiaridade</td>
-                                <td>71</td>
-                            </tr>
-
-                            <tr>
-                                <td>Departamento e comparações por área</td>
-                                <td>68</td>
-                            </tr>
-
-                            <tr>
-                                <td>Atividades de pesquisa</td>
-                                <td>71</td>
-                            </tr>
-
-                            <tr>
-                                <td>Grupos baixo/nenhum × frequente/diário</td>
-                                <td>30 × 41</td>
-                            </tr>
-
-                            <tr>
-                                <td>Orientação docente</td>
-                                <td>67</td>
-                            </tr>
-
-                            <tr>
-                                <td>Prática de ensino</td>
-                                <td>71</td>
-                            </tr>
-
-                            <tr>
-                                <td>Riscos e benefícios na pesquisa</td>
-                                <td>68</td>
-                            </tr>
-
-                            <tr>
-                                <td>Riscos na gestão e sigilo</td>
-                                <td>71</td>
-                            </tr>
-
-                            <tr>
-                                <td>Avaliação da Portaria do CNPq</td>
-                                <td>68</td>
-                            </tr>
-
-                            <tr>
-                                <td>Preparação para o uso ético</td>
-                                <td>71</td>
-                            </tr>
-
-                            <tr>
-                                <td>Transparência e controle</td>
-                                <td>47</td>
-                            </tr>
-
-                            <tr>
-                                <td>Comentários sobre a política</td>
-                                <td>45</td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <div>
-
-                    <h3>Tratamento e leitura</h3>
-
-                    <p>
-                        Foram recebidas 72 respostas, sendo uma
-                        resposta de teste removida.
-                    </p>
-
-                    <p>
-                        Os percentuais foram calculados considerando
-                        a base de respostas de cada pergunta.
-                    </p>
-
-                    <p>
-                        Nas questões de múltipla escolha e respostas
-                        abertas classificadas, os percentuais podem
-                        somar mais de 100%.
-                    </p>
-
-                    <p>
-                        Filosofia (n=5) e Turismo (n=3) são apresentados
-                        separadamente. As bases reduzidas exigem cautela
-                        nas comparações entre departamentos.
-                    </p>
-
-                    <p>
-                        As categorias das respostas abertas foram
-                        construídas por meio de análise temática.
-                    </p>
-
-                    <p>
-                        A análise é descritiva, sem testes de significância.
-                        Os resultados não estabelecem causalidade nem
-                        representam necessariamente toda a comunidade.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <footer>
-
-                <span class="logo">LOGO UFJF</span>
-
-                <div>
-
-                    Universidade Federal de Juiz de Fora ·
-                    Instituto de Ciências Humanas (ICH) ·
-                    Consulta para a Política de IA da UFJF
-
-                    <br>
-
-                    Fonte: formulário consultivo, 71 respostas válidas.
-
-                </div>
-
-            </footer>
-
-        </section>
-
-
-    </main>
-
-
-    <dialog id="panel" aria-labelledby="panel-title">
+    <dialog id="panel"
+            aria-labelledby="panel-title">
 
         <button class="close"
                 id="close"
@@ -1884,13 +1434,2774 @@
     </dialog>
 
 
+    <!-- Tooltip -->
 
     <div id="tooltip"
-        class="tooltip"
-        role="tooltip"
-        hidden>
+         class="tooltip"
+         role="tooltip"
+         hidden>
     </div>
 
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        // =========================================
+        // DADOS DA CONSULTA
+        // =========================================
+
+        const DADOS = {
+
+            abertura: {
+
+                recebidas: 72,
+                validas: 71,
+                teste: 1,
+                docentes: '94,4%',
+                usaram: '93%'
+
+            },
+
+
+            // Perfil dos participantes
+
+            perfil: {
+
+                n: 71,
+
+                rows: [
+                    ['Docente', 67, 94.4],
+                    ['Técnico-administrativo', 3, 4.2],
+                    ['Discente de pós-graduação', 1, 1.4]
+                ]
+
+            },
+
+
+            departamentos: {
+
+                n: 68,
+
+                rows: [
+                    ['História', 20, 29.4],
+                    ['Ciências Sociais', 14, 20.6],
+                    ['Ciências da Religião', 9, 13.2],
+                    ['Geociências', 9, 13.2],
+                    ['Psicologia', 8, 11.8],
+                    ['Filosofia', 5, 7.4],
+                    ['Turismo', 3, 4.4]
+                ]
+
+            },
+
+
+            familiaridade: {
+
+                n: 71,
+
+                rows: [
+                    ['Uso frequente', 36, 50.7],
+                    ['Usei muito pouco', 25, 35.2],
+                    ['Nunca usei', 5, 7.0],
+                    ['Uso diário', 5, 7.0]
+                ]
+
+            },
+
+
+            // Atividades de pesquisa
+
+            pesquisa: {
+
+                n: 71,
+                multi: true,
+
+                rows: [
+                    ['Tradução de textos', 41, 57.7],
+                    ['Levantamento bibliográfico', 36, 50.7],
+                    ['Revisão de textos', 29, 40.8],
+                    ['Síntese de textos', 20, 28.2],
+                    ['Transcrição', 19, 26.8],
+                    ['Revisão bibliográfica', 15, 21.1],
+                    ['Geração de ideias', 14, 19.7],
+                    ['Análise de dados', 8, 11.3],
+                    ['Outras atividades', 8, 11.3],
+                    ['Nunca utilizei', 8, 11.3],
+                    ['Redação parcial', 2, 2.8],
+                    ['Redação total', 0, 0.0]
+                ]
+
+            },
+
+
+            grupos: {
+
+                bases: [30, 41],
+
+                labels: [
+                    'Baixo ou nenhum uso',
+                    'Frequente ou diário'
+                ]
+
+            },
+
+
+            comparacaoPesquisa: {
+
+                rows: [
+                    ['Tradução', 33.3, 75.6],
+                    ['Levantamento', 26.7, 68.3],
+                    ['Revisão de textos', 23.3, 53.7]
+                ]
+
+            },
+
+
+            // Mapa de calor por departamento
+
+            heat: {
+
+                n: 68,
+
+                cols: [
+                    'Levantamento',
+                    'Rev. bibliográfica',
+                    'Síntese',
+                    'Análise de dados',
+                    'Tradução',
+                    'Rev. de textos',
+                    'Ideias',
+                    'Transcrição'
+                ],
+
+                rows: [
+
+                    ['História', 20,
+                        55, 30, 30, 10,
+                        85, 55, 20, 30],
+
+                    ['Ciências Sociais', 14,
+                        57.1, 28.6, 28.6, 14.3,
+                        64.3, 35.7, 21.4, 35.7],
+
+                    ['Ciências da Religião', 9,
+                        44.4, 11.1, 22.2, 0,
+                        22.2, 33.3, 11.1, 11.1],
+
+                    ['Geociências', 9,
+                        66.7, 22.2, 55.6, 11.1,
+                        55.6, 55.6, 11.1, 33.3],
+
+                    ['Psicologia', 8,
+                        25, 12.5, 12.5, 0,
+                        62.5, 25, 25, 12.5],
+
+                    ['Filosofia', 5,
+                        60, 0, 20, 0,
+                        20, 40, 20, 20],
+
+                    ['Turismo', 3,
+                        66.7, 33.3, 33.3, 100,
+                        66.7, 33.3, 66.7, 66.7]
+
+                ]
+
+            },
+
+
+            frequenciaDepto: {
+
+                n: 68,
+
+                rows: [
+                    ['Turismo', 3, 100, 3],
+                    ['História', 14, 70.0, 20],
+                    ['Geociências', 6, 66.7, 9],
+                    ['Ciências Sociais', 9, 64.3, 14],
+                    ['Ciências da Religião', 4, 44.4, 9],
+                    ['Filosofia', 2, 40.0, 5],
+                    ['Psicologia', 3, 37.5, 8]
+                ]
+
+            },
+
+
+            // Ensino
+
+            orientacao: {
+
+                n: 67,
+
+                rows: [
+                    ['Orientações informais', 36, 53.7],
+                    ['Tema nunca tratado', 16, 23.9],
+                    ['Uso livre', 3, 4.5],
+                    ['Uso proibido por regra geral', 1, 1.5],
+                    ['Política clara e formalizada', 1, 1.5],
+                    ['Outras', 10, 14.9]
+                ]
+
+            },
+
+
+            ensino: {
+
+                n: 71,
+
+                rows: [
+                    ['Uso crítico e transparente', 35, 49.3],
+                    ['IA como conteúdo de estudo', 13, 18.3],
+                    ['Restrição em avaliações', 4, 5.6],
+                    ['IA como ferramenta auxiliar docente', 4, 5.6],
+                    ['Outras', 15, 21.1]
+                ]
+
+            },
+
+
+            // Riscos na pesquisa
+
+            riscosPesquisa: {
+
+                n: 68,
+                multi: true,
+
+                rows: [
+                    ['Autonomia e pensamento crítico', 30, 44.1],
+                    ['Autoria, plágio e terceirização', 22, 32.4],
+                    ['Erros e referências falsas', 19, 27.9],
+                    ['Padronização e superficialidade', 15, 22.1],
+                    ['Transparência e integridade científica', 15, 22.1],
+                    ['Formação e habilidades acadêmicas', 13, 19.1],
+                    ['Criatividade e inovação', 10, 14.7],
+                    ['Vieses e preconceitos', 8, 11.8],
+                    ['Desumanização da pesquisa', 5, 7.4],
+                    ['Privacidade e proteção de dados', 3, 4.4],
+                    ['Despreparo e falta de regulamentação', 3, 4.4],
+                    ['Produtivismo e pressão acadêmica', 3, 4.4],
+                    ['Fiscalização e detecção', 2, 2.9]
+                ]
+
+            },
+
+
+            // Benefícios na pesquisa
+
+            beneficios: {
+
+                n: 68,
+                multi: true,
+
+                rows: [
+                    ['Agilidade e produtividade', 31, 45.6],
+                    ['Pesquisa bibliográfica', 22, 32.4],
+                    ['Organização de informações', 20, 29.4],
+                    ['Tradução e transcrição', 20, 29.4],
+                    ['Síntese e revisão textual', 18, 26.5],
+                    ['Análise de dados', 14, 20.6],
+                    ['Apoio operacional e administrativo', 11, 16.2],
+                    ['Recursos visuais', 7, 10.3],
+                    ['Apoio à formulação de ideias', 7, 10.3],
+                    ['Formatação de trabalhos', 5, 7.4],
+                    ['Foco na análise crítica', 4, 5.9],
+                    ['Ampliação metodológica e inovação', 4, 5.9]
+                ]
+
+            },
+
+
+            // Gestão e administração
+
+            gestao: {
+
+                n: 71,
+                multi: true,
+
+                rows: [
+                    ['Informações enviesadas', 54, 76.1],
+                    ['Violações de sigilo', 36, 50.7],
+                    ['Precarização do trabalho', 32, 45.1],
+                    ['Sem riscos', 5, 7.0],
+                    ['Outros', 5, 7.0]
+                ]
+
+            },
+
+
+            sigilo: {
+
+                n: 71,
+
+                rows: [
+                    ['Concorda totalmente', 36, 50.7],
+                    ['Com ressalvas ou condições', 15, 21.1],
+                    ['Sem posição definida', 19, 26.8],
+                    ['Sugere plataformas institucionais seguras', 1, 1.4]
+                ]
+
+            },
+
+
+            comparacaoSigilo: {
+
+                rows: [
+                    ['Concordam totalmente', 73.3, 34.1]
+                ]
+
+            },
+
+
+            cnpq: {
+
+                n: 68,
+
+                rows: [
+                    ['Adequada, com desafios de implementação', 30, 44.1],
+                    ['Muito adequada', 19, 27.9],
+                    ['Sem opinião formada', 9, 13.2],
+                    ['Frágil, depende da honestidade', 5, 7.4],
+                    ['Desconheço', 3, 4.4],
+                    ['Outras', 2, 2.9]
+                ]
+
+            },
+
+
+            // Propostas da comunidade
+
+            etica: {
+
+                n: 71,
+                multi: true,
+
+                rows: [
+                    ['Capacitação e formação', 43, 60.6],
+                    ['Diretrizes institucionais', 22, 31.0],
+                    ['Comunicação e debate', 20, 28.2],
+                    ['Pensamento crítico', 19, 26.8],
+                    ['Integridade acadêmica', 15, 21.1],
+                    ['Materiais de orientação', 12, 16.9],
+                    ['Integração curricular', 10, 14.1]
+                ]
+
+            },
+
+
+            transparencia: {
+
+                n: 47,
+                multi: true,
+
+                rows: [
+                    ['Declaração e transparência do uso', 10, 21.3],
+                    ['Normas e políticas institucionais', 9, 19.1],
+                    ['Supervisão e responsabilidade humana', 8, 17.0],
+                    ['Auditoria, monitoramento e fiscalização', 7, 14.9],
+                    ['Proteção de dados e sigilo', 6, 12.8]
+                ]
+
+            },
+
+
+            politica: {
+
+                n: 45,
+                multi: true,
+
+                rows: [
+                    ['Ética e uso crítico', 6, 13.3],
+                    ['Capacitação e formação', 5, 11.1],
+                    ['Uso orientado sem proibição generalizada', 4, 8.9],
+                    ['Transparência e fiscalização', 4, 8.9],
+                    ['Urgência institucional', 4, 8.9]
+                ]
+
+            },
+
+
+            citacoes: [
+
+                'Cursos de formação; manuais de orientação à comunidade acadêmica',
+
+                'Diretrizes que garantam confidencialidade, revisão humana, responsabilidade e proteção de dados.',
+
+                'Essa é uma política que precisa ser revista de maneira contínua para não estabelecer regras que não acompanhem temporalmente os avanços em IA.'
+
+            ]
+
+        };
+
+
+        // =========================================
+        // CONFIGURAÇÕES GERAIS
+        // =========================================
+
+        const fonte = 'Fonte: formulário consultivo';
+
+        const sections = [
+
+            'Abertura',
+            'Quem respondeu',
+            'Pesquisa',
+            'Ensino',
+            'Riscos e benefícios',
+            'Gestão e sigilo',
+            'Propostas',
+            'Síntese',
+            'Método'
+
+        ];
+
+        const infoStore = [];
+
+
+        // Formatação dos percentuais
+
+        const pct = n =>
+            Number(n).toFixed(1).replace('.', ',') + '%';
+
+
+        const heatPct = n =>
+            Number.isInteger(n) ? n + '%' : pct(n);
+
+
+        // Tratamento de caracteres especiais
+
+        const esc = s => String(s).replace(
+
+            /[&<>"']/g,
+
+            c => ({
+
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+
+            }[c])
+
+        );
+
+
+        // =========================================
+        // COMPONENTES DOS GRÁFICOS
+        // =========================================
+
+
+        // Botão de informações
+
+        function info(title, base, shows, insight, read) {
+
+            const id = infoStore.push({
+
+                title,
+                base,
+                shows,
+                insight,
+                read
+
+            }) - 1;
+
+            return `
+
+                <button class="info"
+                        data-info="${id}"
+                        aria-label="Mais informações: ${esc(title)}">
+
+                    + INFO
+
+                </button>
+
+            `;
+
+        }
+
+
+        // Cabeçalho dos gráficos
+
+        function chartHead(title, base, shows, insight, read) {
+
+            return `
+
+                <div class="chart-head">
+
+                    <div>
+
+                        <h3>${esc(title)}</h3>
+
+                        <p class="meta">
+                            ${esc(base)} · ${fonte}
+                        </p>
+
+                    </div>
+
+                    ${info(
+                        title,
+                        base,
+                        shows,
+                        insight,
+                        read
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+
+        // Geração de uma barra horizontal
+
+        function barRow(
+            label,
+            count,
+            p,
+            n,
+            i = 0,
+            pattern = false
+        ) {
+
+            return `
+
+                <div class="barrow"
+                     tabindex="0"
+                     data-tip="${esc(label)}: ${count} de ${n} (${pct(p)})"
+                     aria-label="${esc(label)}, ${count} de ${n}, ${pct(p)}">
+
+                    <span class="barlabel">
+                        ${esc(label)}
+                    </span>
+
+                    <div class="track" aria-hidden="true">
+
+                        <div class="fill ${pattern ? 'pattern' : ''}"
+
+                             style="
+                                --v:${p}%;
+                                --delay:${i * 35}ms;
+                             ">
+
+                        </div>
+
+                    </div>
+
+                    <span class="barvalue">
+                        ${pct(p)}
+                    </span>
+
+                </div>
+
+            `;
+
+        }
+
+
+        // Eixo percentual
+
+        const axis = `
+
+            <div class="axis" aria-hidden="true">
+
+                <span></span>
+
+                <span>
+
+                    <i>0%</i>
+                    <i>50%</i>
+                    <i>100%</i>
+
+                </span>
+
+                <span></span>
+
+            </div>
+
+        `;
+
+
+        // Gráfico de barras completo
+
+        function bars(title, data, shows, insight, read) {
+
+            const base =
+                `n=${data.n}${data.multi ? ' · respostas múltiplas' : ''}`;
+
+            return `
+
+                <article class="chart reveal"
+                         aria-label="${esc(title)}">
+
+                    ${chartHead(
+
+                        title,
+                        base,
+                        shows,
+                        insight,
+
+                        read || `
+                            Cada barra começa em zero e mostra
+                            a porcentagem da base.
+                            Passe o cursor ou use Tab para ver a contagem.
+                            ${data.multi
+                                ? 'Uma pessoa pode aparecer em mais de uma categoria.'
+                                : ''
+                            }
+                        `
+
+                    )}
+
+                    <div class="bars"
+                         role="group"
+                         aria-label="Gráfico de barras horizontais: ${esc(title)}">
+
+                        ${data.rows.map(([l, c, p, n], i) =>
+
+                            barRow(l, c, p, n || data.n, i)
+
+                        ).join('')}
+
+                    </div>
+
+                    ${axis}
+
+                </article>
+
+            `;
+
+        }
+
+
+        // Gráfico de pizza
+
+        function pie() {
+
+            const d = DADOS.perfil;
+
+            const colors = [
+
+                '#eeeeee',
+                '#a0a0a0',
+                '#555'
+
+            ];
+
+            let start = 0;
+
+            const stops = d.rows.map((r, i) => {
+
+                const end = start + r[1] / d.n * 100;
+
+                const s =
+                    `${colors[i]} ${start}% ${end}%`;
+
+                start = end;
+
+                return s;
+
+            }).join(',');
+
+
+            return `
+
+                <article class="chart reveal">
+
+                    ${chartHead(
+
+                        'Perfil dos participantes',
+
+                        'n=71',
+
+                        'Vínculo institucional de quem respondeu.',
+
+                        'A consulta é predominantemente docente (94,4%).',
+
+                        'Cada setor representa a parcela do total. A legenda identifica as categorias e suas contagens.'
+
+                    )}
+
+                    <div class="pie-layout">
+
+                        <div class="pie"
+                             role="img"
+                             aria-label="Pizza: Docentes 94,4%; técnicos 4,2%; discentes de pós-graduação 1,4%"
+                             style="--stops:${stops}">
+
+                        </div>
+
+                        <div class="pie-legend">
+
+                            ${d.rows.map(([l, c, p], i) => `
+
+                                <div class="pie-item"
+                                     tabindex="0"
+                                     data-tip="${esc(l)}: ${c} de 71 (${pct(p)})">
+
+                                    <i class="swatch"
+                                       style="background:${colors[i]}">
+                                    </i>
+
+                                    <span>${esc(l)}</span>
+
+                                    <strong>
+                                        ${pct(p)} · ${c}
+                                    </strong>
+
+                                </div>
+
+                            `).join('')}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        // =========================================
+        // GRÁFICOS COMPARATIVOS
+        // =========================================
+
+        function comparison(title, data, key, shows, insight) {
+
+            const base = 'n=30 × n=41';
+
+            return `
+
+                <article class="chart reveal">
+
+                    ${chartHead(
+
+                        title,
+                        base,
+                        shows,
+                        insight,
+
+                        'Compare a proporção dentro de cada grupo, não o número absoluto de pessoas. A série listrada identifica o grupo de uso baixo ou nenhum; a série sólida, o grupo frequente ou diário. O seletor filtra somente esta comparação.'
+
+                    )}
+
+                    <div class="compare-legend">
+
+                        <span data-legend="0">
+
+                            <i class="sample pattern"></i>
+
+                            Baixo/nenhum (30)
+
+                        </span>
+
+                        <span data-legend="1">
+
+                            <i class="sample"></i>
+
+                            Frequente/diário (41)
+
+                        </span>
+
+                    </div>
+
+                    <div data-compare="${key}"
+                         role="group"
+                         aria-label="${esc(title)}">
+
+                        ${comparisonRows(data, 'all')}
+
+                    </div>
+
+                    ${axis}
+
+                </article>
+
+            `;
+
+        }
+
+
+        // Barras dos grupos
+
+        function comparisonRows(data, filter) {
+
+            return data.rows.map(([l, a, b]) => `
+
+                <div class="group">
+
+                    <div class="group-name">
+
+                        ${esc(l)}
+
+                    </div>
+
+                    ${[a, b].map((p, i) =>
+
+                        filter === 'all' ||
+                        filter === String(i)
+
+                            ? barRow(
+
+                                i === 0
+                                    ? 'Baixo/nenhum'
+                                    : 'Freq./diário',
+
+                                Math.round(
+                                    p * DADOS.grupos.bases[i] / 100
+                                ),
+
+                                p,
+
+                                DADOS.grupos.bases[i],
+
+                                i,
+
+                                i === 0
+
+                            )
+
+                            : ''
+
+                    ).join('')}
+
+                </div>
+
+            `).join('');
+
+        }
+
+
+        // Filtro de familiaridade
+
+        function filter(key) {
+
+            return `
+
+                <label class="filter">
+
+                    Comparação por familiaridade
+
+                    <select data-filter="${key}"
+                            aria-label="Filtrar comparação por familiaridade">
+
+                        <option value="all">
+                            Todos
+                        </option>
+
+                        <option value="0">
+                            Baixo ou nenhum uso
+                        </option>
+
+                        <option value="1">
+                            Frequente ou diário
+                        </option>
+
+                    </select>
+
+                </label>
+
+            `;
+
+        }
+
+
+        // =========================================
+        // MAPA DE CALOR
+        // =========================================
+
+        function heat() {
+
+            const d = DADOS.heat;
+
+            return `
+
+                <article class="chart reveal">
+
+                    ${chartHead(
+
+                        'Atividades de pesquisa por departamento',
+
+                        'n=68 · % do departamento',
+
+                        'Distribuição de oito atividades de pesquisa em sete departamentos.',
+
+                        'História destaca-se em tradução (85%); Geociências em levantamento (66,7%) e síntese (55,6%).',
+
+                        'Cada linha usa como denominador o próprio departamento. Tons mais claros indicam maior proporção; os valores estão impressos nas células. Filosofia (n=5) e Turismo (n=3) são apresentados separadamente; as bases pequenas exigem cautela.'
+
+                    )}
+
+                    <div class="heat-wrap"
+                         tabindex="0"
+                         aria-label="Mapa de calor; role horizontalmente em telas pequenas">
+
+                        <table class="heat">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Departamento
+                                    </th>
+
+                                    ${d.cols.map(c => `
+
+                                        <th scope="col">
+
+                                            ${esc(c)}
+
+                                        </th>
+
+                                    `).join('')}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                ${d.rows.map(([name, n, ...vals], i) => `
+
+                                    <tr>
+
+                                        <th scope="row">
+
+                                            ${esc(name)} (${n})
+
+                                        </th>
+
+                                        ${vals.map((p, j) => {
+
+                                            const g = Math.round(
+                                                37 + p * 2.08
+                                            );
+
+                                            const c = Math.round(
+                                                p * n / 100
+                                            );
+
+                                            return `
+
+                                                <td tabindex="0"
+
+                                                    data-tip="${esc(name)} · ${esc(d.cols[j])}: ${c} de ${n} (${heatPct(p)})"
+
+                                                    style="
+                                                        background:rgb(${g},${g},${g});
+                                                        color:${g > 145 ? '#090909' : '#fff'};
+                                                        --delay:${(i * 8 + j) * 25}ms;
+                                                    ">
+
+                                                    ${heatPct(p)}
+
+                                                </td>
+
+                                            `;
+
+                                        }).join('')}
+
+                                    </tr>
+
+                                `).join('')}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="heat-key">
+
+                        0% <i></i> 100% · intensidade da proporção
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        // =========================================
+        // INDICADORES E COMPONENTES GERAIS
+        // =========================================
+
+        const icons = [
+
+            `
+                <path d="M5 26v-5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5"/>
+                <circle cx="14" cy="8" r="4"/>
+                <path d="M24 16a4 4 0 0 1 4 4v6"/>
+            `,
+
+            `
+                <path d="M3 10 14 4l11 6-11 6-11-6Z
+                          M7 13v7c4 4 10 4 14 0v-7
+                          M25 10v10"/>
+            `,
+
+            `
+                <rect x="6" y="6" width="16" height="16" rx="3"/>
+
+                <path d="M10 11h8m-8 4h8m-4 3v4
+                          M10 2v4m8-4v4
+                          M2 10h4m-4 8h4
+                          m16-8h4m-4 8h4
+                          M10 22v4m8-4v4"/>
+            `
+
+        ];
+
+
+        function metric(value, label, small = '', icon = -1) {
+
+            return `
+
+                <div class="metric reveal">
+
+                    ${icon >= 0 ? `
+
+                        <span class="iconcircle"
+                              aria-hidden="true">
+
+                            <svg viewBox="0 0 28 28">
+
+                                ${icons[icon]}
+
+                            </svg>
+
+                        </span>
+
+                    ` : ''}
+
+                    <strong class="number"
+                            data-count="${esc(value)}">
+
+                        ${esc(value)}
+
+                    </strong>
+
+                    <p>${esc(label)}</p>
+
+                    ${small ? `
+
+                        <small>${esc(small)}</small>
+
+                    ` : ''}
+
+                </div>
+
+            `;
+
+        }
+
+
+        // Componente de insight
+
+        const insight = s => `
+
+            <p class="insight reveal">
+
+                <b>INSIGHT</b>
+
+                <span>${esc(s)}</span>
+
+            </p>
+
+        `;
+
+
+        // Componente de seção
+
+        function section(i, title, lead, body) {
+
+            return `
+
+                <section id="s${i}"
+                         class="screen"
+                         aria-labelledby="heading${i}">
+
+                    <div class="reveal">
+
+                        <p class="kicker">
+
+                            <b>${String(i).padStart(2, '0')}</b>
+
+                            ${esc(sections[i])}
+
+                        </p>
+
+                        <h2 id="heading${i}">
+
+                            ${esc(title)}
+
+                        </h2>
+
+                        ${lead ? `
+
+                            <p class="lead">
+
+                                ${esc(lead)}
+
+                            </p>
+
+                        ` : ''}
+
+                    </div>
+
+                    ${body}
+
+                </section>
+
+            `;
+
+        }
+
+
+        // =========================================
+        // CONSTRUÇÃO DAS SEÇÕES
+        // =========================================
+
+        const S = [];
+
+
+        // =========================================
+        // SEÇÃO 00 — ABERTURA
+        // =========================================
+
+        S.push(`
+
+            <section id="s0"
+                     class="screen"
+                     aria-labelledby="heading0">
+
+                <p class="kicker reveal">
+
+                    <b>00</b>
+
+                    Consulta institucional · ICH / UFJF
+
+                </p>
+
+                <h1 id="heading0" class="reveal">
+
+                    IA no ICH<span class="accent">.</span>
+
+                </h1>
+
+                <p class="lead reveal">
+
+                    Consulta à comunidade para a Política de IA da UFJF
+
+                </p>
+
+                <div class="metrics">
+
+                    ${metric(
+
+                        '71',
+
+                        'Respostas válidas',
+
+                        '72 recebidas · 1 teste removido',
+
+                        0
+
+                    )}
+
+                    ${metric(
+
+                        '94,4%',
+
+                        'Docentes',
+
+                        '67 de 71 respondentes',
+
+                        1
+
+                    )}
+
+                    ${metric(
+
+                        '93%',
+
+                        'Já usaram IA',
+
+                        '66 de 71 respondentes',
+
+                        2
+
+                    )}
+
+                </div>
+
+                <div class="hero-bottom reveal">
+
+                    <span>
+
+                        Fonte: formulário consultivo,
+                        71 respostas válidas.
+
+                    </span>
+
+                    <a href="#s1">
+
+                        Explorar os resultados ↓
+
+                    </a>
+
+                    <span>
+
+                        ↑ ↓ navegar · F tela cheia
+
+                    </span>
+
+                </div>
+
+            </section>
+
+        `);
+
+
+        // =========================================
+        // SEÇÃO 01 — QUEM RESPONDEU
+        // =========================================
+
+        S.push(section(
+
+            1,
+
+            'Quem respondeu',
+
+            'Perfil institucional, departamentos e familiaridade com IA.',
+
+            `
+
+                <div class="grid three">
+
+                    ${pie()}
+
+                    ${bars(
+
+                        'Departamentos',
+
+                        DADOS.departamentos,
+
+                        'Distribuição das 68 respostas com departamento considerado.',
+
+                        'História e Ciências Sociais concentram as maiores parcelas.',
+
+                        'As barras mostram o percentual entre 68 respostas, não o tamanho de cada departamento.'
+
+                    )}
+
+                    ${bars(
+
+                        'Familiaridade com IA',
+
+                        DADOS.familiaridade,
+
+                        'Frequência de uso declarada.',
+
+                        '50,7% usam com frequência; 7,0% diariamente e 7,0% nunca usaram.'
+
+                    )}
+
+                </div>
+
+                ${insight(
+
+                    '57,7% dos participantes utilizam IA frequentemente ou diariamente, enquanto 42,3% possuem pouca ou nenhuma experiência com essas ferramentas.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 02 — PESQUISA
+        // =========================================
+
+        S.push(section(
+
+            2,
+
+            'Como a IA é usada na pesquisa',
+
+            'Atividades declaradas, familiaridade e diferenças entre áreas.',
+
+            `
+
+                ${filter('comparacaoPesquisa')}
+
+                <div class="research-grid">
+
+                    ${bars(
+
+                        'Atividades de pesquisa',
+
+                        DADOS.pesquisa,
+
+                        'Atividades selecionadas no formulário.',
+
+                        'Tradução lidera (57,7%); não houve indicação de redação total.'
+
+                    )}
+
+                    ${comparison(
+
+                        'Três usos por familiaridade',
+
+                        DADOS.comparacaoPesquisa,
+
+                        'comparacaoPesquisa',
+
+                        'Comparação de tradução, levantamento e revisão entre os dois grupos de familiaridade.',
+
+                        'Os três usos são mais comuns entre respondentes frequentes ou diários.'
+
+                    )}
+
+                    <div class="research-wide">
+
+                        ${heat()}
+
+                    </div>
+
+                    <div class="research-wide">
+
+                        ${bars(
+
+                            'Uso frequente ou diário por departamento',
+
+                            DADOS.frequenciaDepto,
+
+                            'Proporção de respondentes que usam IA frequentemente ou diariamente, por departamento.',
+
+                            'História apresenta 70,0%; Psicologia, 37,5%.',
+
+                            'Cada barra usa o total do próprio departamento. A base conjunta é 68; Filosofia (n=5) e Turismo (n=3) são apresentados separadamente; as bases pequenas exigem cautela.'
+
+                        )}
+
+                    </div>
+
+                </div>
+
+                ${insight(
+
+                    'A inteligência artificial aparece principalmente como ferramenta de apoio à pesquisa, especialmente na tradução, levantamento bibliográfico e revisão textual. Apenas dois participantes indicaram redação parcial e nenhum indicou redação total. As diferenças entre departamentos devem ser interpretadas considerando o tamanho de suas amostras.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 03 — ENSINO
+        // =========================================
+
+        S.push(section(
+
+            3,
+
+            'IA no ensino',
+
+            'Orientação aos estudantes e práticas de ensino mais apoiadas.',
+
+            `
+
+                <div class="grid three">
+
+                    ${bars(
+
+                        'Orientação aos estudantes',
+
+                        DADOS.orientacao,
+
+                        'Principal orientação declarada pelos docentes.',
+
+                        '53,7% adotam orientações informais; só um docente indica política formal.'
+
+                    )}
+
+                    ${bars(
+
+                        'Prática de ensino mais apoiada',
+
+                        DADOS.ensino,
+
+                        'Prática de ensino indicada como preferida pelos respondentes.',
+
+                        'Uso crítico e transparente é a opção mais apoiada (49,3%).'
+
+                    )}
+
+                    <div class="feature reveal">
+
+                        <p class="kicker">
+
+                            Destaque
+
+                        </p>
+
+                        <div class="number"
+                             data-count="1 de 67">
+
+                            1 de 67
+
+                        </div>
+
+                        <div class="metric-rule"></div>
+
+                        <p>
+
+                            docentes com política clara e formalizada.
+
+                        </p>
+
+                        <p class="meta">
+
+                            Base: n=67 docentes · ${fonte}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                ${insight(
+
+                    '77,6% dos docentes participantes adotam orientações informais ou nunca trataram do tema. A preferência pelo uso crítico e transparente reforça a importância da formação e da elaboração de diretrizes institucionais.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 04 — RISCOS E BENEFÍCIOS
+        // =========================================
+
+        S.push(section(
+
+            4,
+
+            'Riscos e benefícios na pesquisa',
+
+            'Respostas abertas classificadas por temas; um participante pode citar vários.',
+
+            `
+
+                <div class="stack-grid">
+
+                    ${bars(
+
+                        'Riscos percebidos',
+
+                        DADOS.riscosPesquisa,
+
+                        'Temas de risco identificados nas respostas abertas.',
+
+                        'Autonomia e pensamento crítico é a preocupação mais citada (44,1%).'
+
+                    )}
+
+                    ${bars(
+
+                        'Benefícios percebidos',
+
+                        DADOS.beneficios,
+
+                        'Temas de benefício identificados nas respostas abertas.',
+
+                        'Agilidade e produtividade lidera (45,6%).'
+
+                    )}
+
+                </div>
+
+                ${insight(
+
+                    'A economia de tempo e o aumento da produtividade são os benefícios mais percebidos. Em contrapartida, a perda de autonomia, a terceirização da autoria e as referências falsas aparecem entre as principais preocupações dos participantes.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 05 — GESTÃO E SIGILO
+        // =========================================
+
+        S.push(section(
+
+            5,
+
+            'Gestão, sigilo e Portaria do CNPq',
+
+            'Percepção de riscos e posicionamentos sobre normas e proteção de documentos.',
+
+            `
+
+                ${filter('comparacaoSigilo')}
+
+                <div class="grid">
+
+                    ${bars(
+
+                        'Riscos na gestão',
+
+                        DADOS.gestao,
+
+                        'Riscos atribuídos ao uso de IA na gestão sem protocolos claros.',
+
+                        'Informações enviesadas são apontadas por 76,1%.'
+
+                    )}
+
+                    ${bars(
+
+                        'Proibição de IA em documentos sigilosos',
+
+                        DADOS.sigilo,
+
+                        'Posição sobre estender a proibição a documentos sigilosos do ICH.',
+
+                        '50,7% concordam totalmente.'
+
+                    )}
+
+                    ${comparison(
+
+                        'Concordância total por familiaridade',
+
+                        DADOS.comparacaoSigilo,
+
+                        'comparacaoSigilo',
+
+                        'Concordância total com a extensão da proibição, por grupo de uso.',
+
+                        '73,3% no grupo baixo/nenhum e 34,1% no grupo frequente/diário.'
+
+                    )}
+
+                    ${bars(
+
+                        'Avaliação da Portaria do CNPq',
+
+                        DADOS.cnpq,
+
+                        'Avaliação da norma de declaração de uso e autoria humana.',
+
+                        '44,1% a consideram adequada com desafios de implementação; 27,9% muito adequada.'
+
+                    )}
+
+                </div>
+
+                ${insight(
+
+                    'Informações enviesadas e violações de sigilo preocupam participantes com diferentes níveis de familiaridade. Usuários frequentes apresentam menor concordância integral com a proibição. A Portaria do CNPq foi avaliada favoravelmente por 49 dos 68 respondentes, embora existam desafios de implementação.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 06 — PROPOSTAS DA COMUNIDADE
+        // =========================================
+
+        S.push(section(
+
+            6,
+
+            'O que a comunidade propõe',
+
+            'Respostas abertas classificadas por temas; categorias selecionadas conforme o roteiro.',
+
+            `
+
+                <div class="grid three">
+
+                    ${bars(
+
+                        'Preparar para o uso ético',
+
+                        DADOS.etica,
+
+                        'Propostas de preparação de docentes e discentes.',
+
+                        'Capacitação e formação é a categoria mais citada (60,6%).'
+
+                    )}
+
+                    ${bars(
+
+                        'Transparência e controle na gestão',
+
+                        DADOS.transparencia,
+
+                        'Principais mecanismos sugeridos entre 47 respostas.',
+
+                        'Declaração e transparência do uso lidera (21,3%).'
+
+                    )}
+
+                    ${bars(
+
+                        'Comentários sobre a política do ICH',
+
+                        DADOS.politica,
+
+                        'Temas selecionados entre 45 comentários.',
+
+                        'Ética e uso crítico é o tema mais citado entre os apresentados (13,3%).'
+
+                    )}
+
+                </div>
+
+                <div class="quotes reveal">
+
+                    ${DADOS.citacoes.map(c => `
+
+                        <article class="quote">
+
+                            <span class="quote-mark"
+                                  aria-hidden="true">
+
+                                “
+
+                            </span>
+
+                            <p>${esc(c)}</p>
+
+                            <small>
+
+                                Trecho literal de resposta anônima
+
+                            </small>
+
+                        </article>
+
+                    `).join('')}
+
+                </div>
+
+                ${insight(
+
+                    'A capacitação e formação são as demandas mais recorrentes, mencionadas por 60,6% dos participantes. As sugestões também destacam a necessidade de normas claras, espaços de debate, transparência e mecanismos de supervisão humana.'
+
+                )}
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 07 — SÍNTESE
+        // =========================================
+
+        S.push(section(
+
+            7,
+
+            'Síntese e próximos passos',
+
+            'Seis resultados para orientar a discussão institucional.',
+
+            `
+
+                <div class="summary-metrics">
+
+                    ${metric(
+
+                        '93%',
+
+                        'Já usaram IA',
+
+                        'n=71'
+
+                    )}
+
+                    ${metric(
+
+                        '57,7%',
+
+                        'Usam para tradução',
+
+                        'n=71'
+
+                    )}
+
+                    ${metric(
+
+                        '1 de 67',
+
+                        'Docentes com política formal',
+
+                        'n=67'
+
+                    )}
+
+                    ${metric(
+
+                        '49,3%',
+
+                        'Preferem uso crítico e transparente',
+
+                        'n=71'
+
+                    )}
+
+                    ${metric(
+
+                        '76,1%',
+
+                        'Veem risco de informações enviesadas',
+
+                        'n=71'
+
+                    )}
+
+                    ${metric(
+
+                        '60,6%',
+
+                        'Pedem capacitação',
+
+                        'n=71'
+
+                    )}
+
+                </div>
+
+                <h3 style="margin-top:24px"
+                    class="reveal">
+
+                    Pontos para discussão
+
+                </h3>
+
+                <div class="nextsteps reveal">
+
+                    ${[
+
+                        'Diretrizes escritas com declaração de uso e revisão humana',
+
+                        'Formação continuada para docentes, estudantes e técnicos',
+
+                        'Regras para documentos sigilosos',
+
+                        'Respeitar diferenças entre áreas'
+
+                    ].map((s, i) => `
+
+                        <div class="step">
+
+                            <b>0${i + 1}</b>
+
+                            ${esc(s)}
+
+                        </div>
+
+                    `).join('')}
+
+                </div>
+
+                ${insight(
+
+                    'O cenário identificado não é de rejeição generalizada nem de aceitação irrestrita da IA. O desafio consiste em construir condições para uma utilização ética, crítica, transparente e compatível com os objetivos acadêmicos.'
+
+                )}
+
+                <p class="screen-note">
+
+                    ${fonte}, 71 respostas válidas.
+                    Propostas para discussão,
+                    não decisões já aprovadas.
+
+                </p>
+
+            `
+
+        ));
+
+
+        // =========================================
+        // SEÇÃO 08 — METODOLOGIA
+        // =========================================
+
+        S.push(section(
+
+            8,
+
+            'Método',
+
+            'Como interpretar os resultados da consulta.',
+
+            `
+
+                <div class="method-grid reveal">
+
+                    <div>
+
+                        <h3>Bases por pergunta</h3>
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+
+                                        Pergunta / análise
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Base (n)
+
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                ${[
+
+                                    [
+                                        'Respostas válidas, perfil e familiaridade',
+                                        71
+                                    ],
+
+                                    [
+                                        'Departamento e comparações por área',
+                                        68
+                                    ],
+
+                                    [
+                                        'Atividades de pesquisa',
+                                        71
+                                    ],
+
+                                    [
+                                        'Grupos baixo/nenhum × frequente/diário',
+                                        '30 × 41'
+                                    ],
+
+                                    [
+                                        'Orientação docente',
+                                        67
+                                    ],
+
+                                    [
+                                        'Prática de ensino',
+                                        71
+                                    ],
+
+                                    [
+                                        'Riscos e benefícios na pesquisa',
+                                        68
+                                    ],
+
+                                    [
+                                        'Riscos na gestão e sigilo',
+                                        71
+                                    ],
+
+                                    [
+                                        'Avaliação da Portaria CNPq',
+                                        68
+                                    ],
+
+                                    [
+                                        'Preparação para o uso ético',
+                                        71
+                                    ],
+
+                                    [
+                                        'Transparência e controle',
+                                        47
+                                    ],
+
+                                    [
+                                        'Comentários sobre a política',
+                                        45
+                                    ]
+
+                                ].map(([l, n]) => `
+
+                                    <tr>
+
+                                        <td>${esc(l)}</td>
+
+                                        <td>${n}</td>
+
+                                    </tr>
+
+                                `).join('')}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Tratamento e leitura</h3>
+
+                        <p>
+
+                            72 respostas recebidas; 1 teste removido.
+                            Percentuais calculados sobre quem respondeu
+                            à pergunta, conforme a base indicada.
+
+                        </p>
+
+                        <p>
+
+                            Em questões de múltipla escolha e respostas
+                            abertas classificadas, uma pessoa pode
+                            aparecer em várias categorias; os percentuais
+                            podem somar mais de 100%.
+
+                        </p>
+
+                        <p>
+
+                            Filosofia (n=5) e Turismo (n=3) são
+                            apresentados separadamente. As bases
+                            reduzidas exigem cautela nas comparações
+                            entre departamentos.
+
+                        </p>
+
+                        <p>
+
+                            As categorias das respostas abertas foram
+                            definidas por análise temática. Os trechos
+                            apresentados foram retirados literalmente
+                            das respostas, sem identificação.
+
+                        </p>
+
+                        <p>
+
+                            Análise descritiva, sem teste de significância.
+                            As diferenças observadas não estabelecem
+                            causalidade nem representam necessariamente
+                            toda a comunidade do ICH.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <footer class="reveal">
+
+                    <span class="logo">
+
+                        <span>LOGO UFJF</span>
+
+                    </span>
+
+                    <div>
+
+                        Universidade Federal de Juiz de Fora ·
+                        Instituto de Ciências Humanas (ICH) ·
+                        Consulta para a Política de IA da UFJF
+
+                        <br>
+
+                        Fonte: formulário consultivo,
+                        71 respostas válidas
+
+                    </div>
+
+                </footer>
+
+            `
+
+        ));
+
+
+        // =========================================
+        // RENDERIZAÇÃO DA APRESENTAÇÃO
+        // =========================================
+
+        document.getElementById('main').innerHTML =
+            S.join('');
+
+
+        document.getElementById('nav').innerHTML =
+
+            sections.map((s, i) => `
+
+                <a href="#s${i}"
+                   title="${esc(s)}"
+                   aria-label="Seção ${i}: ${esc(s)}">
+
+                    ${String(i).padStart(2, '0')}
+
+                </a>
+
+            `).join('');
+
+
+        // =========================================
+        // ANIMAÇÃO DOS INDICADORES NUMÉRICOS
+        // =========================================
+
+        const reduced = matchMedia(
+
+            '(prefers-reduced-motion: reduce)'
+
+        );
+
+
+        function animateCount(el) {
+
+            if (el.dataset.animated) {
+                return;
+            }
+
+            el.dataset.animated = '1';
+
+            const target = el.dataset.count;
+
+
+            // Não animar expressões como "1 de 67"
+
+            if (
+
+                reduced.matches ||
+
+                !/^\d+(,\d+)?%?$/.test(target)
+
+            ) {
+
+                return;
+
+            }
+
+
+            const n = parseFloat(
+
+                target.replace(',', '.')
+
+            );
+
+            const dec = target.includes(',') ? 1 : 0;
+
+            const suffix = target.endsWith('%') ? '%' : '';
+
+            const start = performance.now();
+
+
+            function tick(now) {
+
+                const t = Math.min(
+
+                    1,
+
+                    (now - start) / 900
+
+                );
+
+                const x = n * (
+
+                    1 - Math.pow(1 - t, 3)
+
+                );
+
+                el.textContent = t === 1
+
+                    ? target
+
+                    : x.toFixed(dec).replace('.', ',') + suffix;
+
+
+                if (t < 1) {
+
+                    requestAnimationFrame(tick);
+
+                }
+
+            }
+
+            requestAnimationFrame(tick);
+
+        }
+
+
+        // =========================================
+        // OBSERVAÇÃO DAS SEÇÕES
+        // =========================================
+
+        const screens = [
+
+            ...document.querySelectorAll('.screen')
+
+        ];
+
+
+        if ('IntersectionObserver' in window) {
+
+            const obs = new IntersectionObserver(entries => {
+
+                for (const e of entries) {
+
+                    if (e.isIntersecting) {
+
+                        e.target.classList.add('seen');
+
+                        e.target
+
+                            .querySelectorAll('[data-count]')
+
+                            .forEach(animateCount);
+
+                        obs.unobserve(e.target);
+
+                    }
+
+                }
+
+            }, {
+
+                threshold: 0.08
+
+            });
+
+
+            screens.forEach(s => {
+
+                obs.observe(s);
+
+            });
+
+
+        } else {
+
+            screens.forEach(s => {
+
+                s.classList.add('seen');
+
+            });
+
+        }
+
+
+        // =========================================
+        // BARRA DE PROGRESSO E NAVEGAÇÃO
+        // =========================================
+
+        let current = 0;
+
+
+        function update() {
+
+            const max =
+
+                document.documentElement.scrollHeight -
+
+                innerHeight;
+
+
+            const p = max > 0
+
+                ? scrollY / max * 100
+
+                : 100;
+
+
+            document.querySelector('.progress i').style.width =
+
+                `${p}%`;
+
+
+            document.querySelector('.progress').setAttribute(
+
+                'aria-valuenow',
+
+                Math.round(p)
+
+            );
+
+
+            const marker = innerHeight * .38;
+
+
+            current = screens.reduce((a, s, i) =>
+
+                s.getBoundingClientRect().top <= marker
+
+                    ? i
+
+                    : a,
+
+                0
+
+            );
+
+
+            document.querySelectorAll('nav a').forEach((a, i) => {
+
+                a.classList.toggle(
+
+                    'active',
+
+                    i === current
+
+                );
+
+
+                if (i === current) {
+
+                    a.setAttribute(
+
+                        'aria-current',
+
+                        'location'
+
+                    );
+
+                } else {
+
+                    a.removeAttribute('aria-current');
+
+                }
+
+            });
+
+        }
+
+
+        addEventListener('scroll', update, {
+
+            passive: true
+
+        });
+
+
+        addEventListener('resize', update);
+
+
+        update();
+
+
+        // Navegar até uma seção
+
+        function go(i) {
+
+            const index = Math.max(
+
+                0,
+
+                Math.min(screens.length - 1, i)
+
+            );
+
+
+            screens[index].scrollIntoView({
+
+                behavior: reduced.matches
+
+                    ? 'auto'
+
+                    : 'smooth',
+
+                block: 'start'
+
+            });
+
+        }
+
+
+        // =========================================
+        // MODO TELA CHEIA
+        // =========================================
+
+        async function fullscreen() {
+
+            try {
+
+                if (document.fullscreenElement) {
+
+                    await document.exitFullscreen();
+
+                } else {
+
+                    await document.documentElement.requestFullscreen();
+
+                }
+
+            } catch (e) {
+
+                document.getElementById('full').title =
+
+                    'Tela cheia indisponível; use F11 no navegador';
+
+
+                alert(
+
+                    'Tela cheia indisponível neste navegador. Tente F11.'
+
+                );
+
+            }
+
+        }
+
+
+        document.getElementById('full').addEventListener(
+
+            'click',
+
+            fullscreen
+
+        );
+
+
+        // =========================================
+        // ATALHOS DE TECLADO
+        // =========================================
+
+        document.addEventListener('keydown', e => {
+
+            if (
+
+                e.ctrlKey ||
+
+                e.altKey ||
+
+                e.metaKey ||
+
+                e.shiftKey ||
+
+                document.getElementById('panel').open ||
+
+                e.target.closest(
+
+                    'input, select, textarea, button, [contenteditable]'
+
+                )
+
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+
+                e.key === 'ArrowDown' ||
+
+                e.key === 'ArrowUp'
+
+            ) {
+
+                e.preventDefault();
+
+
+                go(
+
+                    current +
+
+                    (e.key === 'ArrowDown' ? 1 : -1)
+
+                );
+
+
+            } else if (e.key.toLowerCase() === 'f') {
+
+                e.preventDefault();
+
+                fullscreen();
+
+            }
+
+        });
+
+
+        // =========================================
+        // PAINEL DE INFORMAÇÕES
+        // =========================================
+
+        const panel = document.getElementById('panel');
+
+        let opener = null;
+
+
+        document.addEventListener('click', e => {
+
+            const b = e.target.closest('[data-info]');
+
+
+            if (!b) {
+
+                return;
+
+            }
+
+
+            opener = b;
+
+
+            const d = infoStore[
+
+                Number(b.dataset.info)
+
+            ];
+
+
+            document.getElementById('panel-title').textContent =
+
+                d.title;
+
+
+            const contents = [
+
+                [
+
+                    'O que o gráfico mostra',
+
+                    d.shows
+
+                ],
+
+                [
+
+                    'Base (n)',
+
+                    d.base
+
+                ],
+
+                [
+
+                    'Insight',
+
+                    d.insight
+
+                ],
+
+                [
+
+                    'Como ler',
+
+                    d.read
+
+                ],
+
+                [
+
+                    'Fonte',
+
+                    fonte
+
+                ]
+
+            ];
+
+
+            document.getElementById('panel-body').innerHTML =
+
+                contents.map(([h, t]) => `
+
+                    <h3>${esc(h)}</h3>
+
+                    <p>${esc(t)}</p>
+
+                `).join('');
+
+
+            document.getElementById('tooltip').hidden = true;
+
+
+            panel.showModal();
+
+            panel.scrollTop = 0;
+
+        });
+
+
+        // Fechamento do painel
+
+        document.getElementById('close').addEventListener(
+
+            'click',
+
+            () => panel.close()
+
+        );
+
+
+        panel.addEventListener('click', e => {
+
+            if (
+
+                e.target === panel &&
+
+                e.clientX < panel.getBoundingClientRect().left
+
+            ) {
+
+                panel.close();
+
+            }
+
+        });
+
+
+        panel.addEventListener('close', () => {
+
+            opener?.focus();
+
+        });
+
+
+        // =========================================
+        // FILTROS DE FAMILIARIDADE
+        // =========================================
+
+        document.querySelectorAll('[data-filter]').forEach(sel => {
+
+            sel.addEventListener('change', () => {
+
+                const key = sel.dataset.filter;
+
+
+                const container = document.querySelector(
+
+                    `[data-compare="${key}"]`
+
+                );
+
+
+                container.innerHTML = comparisonRows(
+
+                    DADOS[key],
+
+                    sel.value
+
+                );
+
+
+                container.parentElement
+
+                    .querySelectorAll('[data-legend]')
+
+                    .forEach(l => {
+
+                        l.hidden =
+
+                            sel.value !== 'all' &&
+
+                            l.dataset.legend !== sel.value;
+
+                    });
+
+            });
+
+        });
+
+
+        // =========================================
+        // TOOLTIPS DOS GRÁFICOS
+        // =========================================
+
+        const tip = document.getElementById('tooltip');
+
+
+        function showTip(el, x, y) {
+
+            tip.textContent = el.dataset.tip;
+
+            tip.hidden = false;
+
+
+            const r = tip.getBoundingClientRect();
+
+
+            tip.style.left = Math.max(
+
+                8,
+
+                Math.min(
+
+                    innerWidth - r.width - 8,
+
+                    x + 12
+
+                )
+
+            ) + 'px';
+
+
+            tip.style.top = Math.max(
+
+                8,
+
+                Math.min(
+
+                    innerHeight - r.height - 8,
+
+                    y + 12
+
+                )
+
+            ) + 'px';
+
+        }
+
+
+        function hideTip() {
+
+            tip.hidden = true;
+
+        }
+
+
+        // Eventos do mouse
+
+        document.addEventListener('pointerover', e => {
+
+            const el = e.target.closest('[data-tip]');
+
+
+            if (el) {
+
+                showTip(
+
+                    el,
+
+                    e.clientX,
+
+                    e.clientY
+
+                );
+
+            }
+
+        });
+
+
+        document.addEventListener('pointermove', e => {
+
+            const el = e.target.closest('[data-tip]');
+
+
+            if (el) {
+
+                showTip(
+
+                    el,
+
+                    e.clientX,
+
+                    e.clientY
+
+                );
+
+            }
+
+        });
+
+
+        document.addEventListener('pointerout', e => {
+
+            const el = e.target.closest('[data-tip]');
+
+
+            if (
+
+                el &&
+
+                !el.contains(e.relatedTarget)
+
+            ) {
+
+                hideTip();
+
+            }
+
+        });
+
+
+        // Acessibilidade pelo teclado
+
+        document.addEventListener('focusin', e => {
+
+            const el = e.target.closest('[data-tip]');
+
+
+            if (el) {
+
+                const r = el.getBoundingClientRect();
+
+
+                showTip(
+
+                    el,
+
+                    r.left,
+
+                    r.bottom
+
+                );
+
+            }
+
+        });
+
+
+        document.addEventListener('focusout', e => {
+
+            if (e.target.closest('[data-tip]')) {
+
+                hideTip();
+
+            }
+
+        });
+
+
+        addEventListener('scroll', hideTip, {
+
+            passive: true
+
+        });
+
+
+    </script>
 
 </body>
 
